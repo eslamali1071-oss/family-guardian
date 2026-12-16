@@ -225,7 +225,7 @@ class ChildSetupActivity : AppCompatActivity() {
         hasUsageAccess() && AppBlockService.isEnabled(this) && policyMgr.isAdminActive && vpnGranted()
 
     private fun renderGrantStatus() {
-        val okColor = com.tarek.guardian.ThemeManager.secondaryColor(this)
+        val okColor = getColor(R.color.status_ok)
         val errColor = getColor(R.color.error)
 
         val adminOk = policyMgr.isAdminActive

@@ -562,6 +562,7 @@
 
     <string name="set_card_appearance">Theme, dark mode &amp; updates</string>
     <string name="theme_palette_label">Theme color</string>
+    <string name="pal_tana">TaNa Lab (Default)</string>
     <string name="pal_royal">Royal Blue</string>
     <string name="pal_navy">Deep Navy</string>
     <string name="pal_violet">Modern Violet</string>

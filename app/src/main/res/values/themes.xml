@@ -46,7 +46,7 @@
 
     <!-- ══════════ Dynamic Color Overlays ══════════ -->
 
-    <style name="ThemeOverlay.Guardian.Royal" parent="">
+    <style name="ThemeOverlay.Guardian.Tana" parent="">
         <item name="colorPrimary">@color/primary</item>
         <item name="colorOnPrimary">@color/on_primary</item>
         <item name="colorPrimaryContainer">@color/primary_container</item>
@@ -55,6 +55,17 @@
         <item name="colorOnSecondary">@color/on_secondary</item>
         <item name="colorSecondaryContainer">@color/secondary_container</item>
         <item name="colorOnSecondaryContainer">@color/on_secondary_container</item>
+    </style>
+
+    <style name="ThemeOverlay.Guardian.Royal" parent="">
+        <item name="colorPrimary">@color/pal_royal_primary</item>
+        <item name="colorOnPrimary">@color/pal_royal_on_primary</item>
+        <item name="colorPrimaryContainer">@color/pal_royal_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/pal_royal_on_primary_container</item>
+        <item name="colorSecondary">@color/pal_royal_secondary</item>
+        <item name="colorOnSecondary">@color/pal_royal_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/pal_royal_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/pal_royal_on_secondary_container</item>
     </style>
 
     <style name="ThemeOverlay.Guardian.Navy" parent="">

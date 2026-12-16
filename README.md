@@ -44,6 +44,10 @@ It works, but it is a personal project. It is not on Google Play. You build the
 APK yourself, or download it from the
 [latest release](https://github.com/tareknahas85-star/family-guardian/releases/tag/latest).
 
+### What's new in 6.3–6.4
+
+- **Official TaNa Lab Identity Icon & Visual Theme (Default):** New **TaNa Lab Brand Kit** Guardian House launcher icon and unified DayNight theme across Light (`#F7F9FC`, `#0B192C`, `#0096C7`, `#F15A24`) and Dark (`#0B192C`, `#13243D`, `#1E355A`, `#00B4D8`) modes, while keeping Royal Blue, Deep Navy, Modern Violet, and Forest Sage selectable in Settings.
+
 ### What's new in 6.2
 
 - **Power Off / Restart PIN Guard.** When the child's phone is locked (or always, via Settings), opening the system Power Off / Restart menu immediately dismisses it and shows an in-overlay numeric Parent PIN keypad, sending an alert to the parent.
@@ -228,6 +232,10 @@ GitHub Actions builds the APK on every push.
 
 شغّال، بس هو مشروع شخصي. مو عـ Google Play. إما بتبني ملف APK بإيدك، أو بتنزّلو من
 [صفحة آخر إصدار](https://github.com/tareknahas85-star/family-guardian/releases/tag/latest).
+
+### شو الجديد بـ 6.3–6.4
+
+- **الأيقونة والثيم الرسمي لهوية TaNa Lab:** أيقونة **البيت المحمي** المعتمدة من TaNa Lab مع اعتماد ألوان الهوية رسمياً بالوضع النهاري (`#F7F9FC` و`#0B192C` و`#0096C7` و`#F15A24`) والوضع الليلي (`#0B192C` و`#13243D` و`#1E355A` و`#00B4D8`) مع بقاء الألوان التانية بالإعدادات.
 
 ### شو الجديد بـ 6.2
 

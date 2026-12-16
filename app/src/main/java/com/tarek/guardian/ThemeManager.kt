@@ -13,6 +13,7 @@ import com.google.android.material.color.MaterialColors
  */
 object ThemeManager {
 
+    const val PALETTE_TANA = "tana"
     const val PALETTE_ROYAL = "royal"
     const val PALETTE_NAVY = "navy"
     const val PALETTE_VIOLET = "violet"
@@ -30,12 +31,12 @@ object ThemeManager {
         ctx.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
     fun getPalette(ctx: Context): String =
-        sp(ctx).getString(KEY_PALETTE, PALETTE_ROYAL) ?: PALETTE_ROYAL
+        sp(ctx).getString(KEY_PALETTE, PALETTE_TANA) ?: PALETTE_TANA
 
     fun setPalette(ctx: Context, palette: String) {
         val norm = when (palette) {
-            PALETTE_NAVY, PALETTE_VIOLET, PALETTE_FOREST -> palette
-            else -> PALETTE_ROYAL
+            PALETTE_ROYAL, PALETTE_NAVY, PALETTE_VIOLET, PALETTE_FOREST -> palette
+            else -> PALETTE_TANA
         }
         sp(ctx).edit().putString(KEY_PALETTE, norm).apply()
     }
@@ -67,10 +68,11 @@ object ThemeManager {
     fun applyActivityOverlay(act: Activity) {
         applyNightMode(act)
         val overlay = when (getPalette(act)) {
+            PALETTE_ROYAL -> R.style.ThemeOverlay_Guardian_Royal
             PALETTE_NAVY -> R.style.ThemeOverlay_Guardian_Navy
             PALETTE_VIOLET -> R.style.ThemeOverlay_Guardian_Violet
             PALETTE_FOREST -> R.style.ThemeOverlay_Guardian_Forest
-            else -> R.style.ThemeOverlay_Guardian_Royal
+            else -> R.style.ThemeOverlay_Guardian_Tana
         }
         act.theme.applyStyle(overlay, true)
     }

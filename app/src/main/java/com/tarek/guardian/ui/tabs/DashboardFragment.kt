@@ -181,7 +181,7 @@ class DashboardFragment : TabBase() {
         b.tvConnection.text = if (s.isOnline) L10n.s(R.string.online) else L10n.s(R.string.offline)
         if (ctx != null) {
             b.tvConnection.setTextColor(
-                if (s.isOnline) ThemeManager.secondaryColor(ctx) else ctx.getColor(R.color.on_surface_variant)
+                ctx.getColor(if (s.isOnline) R.color.status_ok else R.color.on_surface_variant)
             )
         }
         b.tvBattery.text = when {
@@ -226,7 +226,7 @@ class DashboardFragment : TabBase() {
                 b.tvProtectionPill.text = L10n.s(
                     if (s.externalVpn) R.string.dash_vpn_external else R.string.dash_protection_ok
                 )
-                if (ctx != null) b.tvProtectionPill.setTextColor(ThemeManager.secondaryColor(ctx))
+                if (ctx != null) b.tvProtectionPill.setTextColor(ctx.getColor(R.color.status_ok))
             } else {
                 b.tvProtectionPill.text = missing.joinToString("\n")
                 if (ctx != null) b.tvProtectionPill.setTextColor(ctx.getColor(R.color.error))

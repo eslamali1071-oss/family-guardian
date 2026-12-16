@@ -632,6 +632,7 @@
 
     <string name="set_card_appearance">الألوان والوضع الليلي والتحديث</string>
     <string name="theme_palette_label">لون الثيم</string>
+    <string name="pal_tana">TaNa Lab (الهوية)</string>
     <string name="pal_royal">الأزرق الملكي</string>
     <string name="pal_navy">الكحلي السماوي</string>
     <string name="pal_violet">البنفسجي الحديث</string>

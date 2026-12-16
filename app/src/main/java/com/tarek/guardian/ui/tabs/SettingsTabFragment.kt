@@ -143,10 +143,11 @@ class SettingsTabFragment : TabBase() {
         b.tvSumFamily.text = "$childLabel  ·  $langLabel"
 
         val palLabel = when (ThemeManager.getPalette(requireContext())) {
+            ThemeManager.PALETTE_ROYAL -> L10n.s(R.string.pal_royal)
             ThemeManager.PALETTE_NAVY -> L10n.s(R.string.pal_navy)
             ThemeManager.PALETTE_VIOLET -> L10n.s(R.string.pal_violet)
             ThemeManager.PALETTE_FOREST -> L10n.s(R.string.pal_forest)
-            else -> L10n.s(R.string.pal_royal)
+            else -> L10n.s(R.string.pal_tana)
         }
         val updSuffix = if (s.availableUpdate != null) "  ·  ⬆ v${s.availableUpdate.versionName}" else ""
         b.tvSumAppearance.text = "$palLabel  ·  v${BuildConfig.VERSION_NAME}$updSuffix"
@@ -962,6 +963,7 @@ class SettingsTabFragment : TabBase() {
         val cgPalette = ChipGroup(ctx).apply { isSingleSelection = true; isSelectionRequired = true }
         val currentPal = ThemeManager.getPalette(ctx)
         listOf(
+            ThemeManager.PALETTE_TANA to R.string.pal_tana,
             ThemeManager.PALETTE_ROYAL to R.string.pal_royal,
             ThemeManager.PALETTE_NAVY to R.string.pal_navy,
             ThemeManager.PALETTE_VIOLET to R.string.pal_violet,
