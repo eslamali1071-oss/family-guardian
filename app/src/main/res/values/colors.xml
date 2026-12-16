@@ -81,6 +81,6 @@
     <color name="pal_forest_secondary_container">#FEF3C7</color>
     <color name="pal_forest_on_secondary_container">#78350F</color>
 
-    <!-- Adaptive launcher icon background kept matching bundled foreground PNG -->
-    <color name="ic_launcher_background">#00897B</color>
+    <!-- TaNa Lab launcher background -->
+    <color name="ic_launcher_background">#0B192C</color>
 </resources>
