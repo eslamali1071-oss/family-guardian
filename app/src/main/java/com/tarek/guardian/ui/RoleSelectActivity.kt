@@ -34,8 +34,13 @@ class RoleSelectActivity : AppCompatActivity() {
         }
     }
 
+    @Suppress("DEPRECATION")
     private fun open(cls: Class<*>) {
         startActivity(Intent(this, cls))
+        overridePendingTransition(
+            com.tarek.guardian.R.anim.page_fade_enter,
+            com.tarek.guardian.R.anim.page_fade_exit
+        )
         finish()
     }
 }

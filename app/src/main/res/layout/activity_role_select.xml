@@ -83,7 +83,7 @@
         </LinearLayout>
 
         <!-- Parent card -->
-        <androidx.cardview.widget.CardView
+        <com.google.android.material.card.MaterialCardView
             style="@style/Card.Guardian"
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
@@ -138,10 +138,10 @@
                     android:text="@string/role_parent_btn"
                     android:layout_marginTop="14dp" />
             </LinearLayout>
-        </androidx.cardview.widget.CardView>
+        </com.google.android.material.card.MaterialCardView>
 
         <!-- Child card -->
-        <androidx.cardview.widget.CardView
+        <com.google.android.material.card.MaterialCardView
             style="@style/Card.Guardian"
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
@@ -196,6 +196,6 @@
                     android:text="@string/role_child_btn"
                     android:layout_marginTop="14dp" />
             </LinearLayout>
-        </androidx.cardview.widget.CardView>
+        </com.google.android.material.card.MaterialCardView>
     </LinearLayout>
 </ScrollView>

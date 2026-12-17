@@ -42,12 +42,12 @@ object ThemeManager {
     }
 
     fun getNightMode(ctx: Context): String =
-        sp(ctx).getString(KEY_NIGHT, NIGHT_SYSTEM) ?: NIGHT_SYSTEM
+        sp(ctx).getString(KEY_NIGHT, NIGHT_DARK) ?: NIGHT_DARK
 
     fun setNightMode(ctx: Context, mode: String) {
         val norm = when (mode) {
-            NIGHT_LIGHT, NIGHT_DARK -> mode
-            else -> NIGHT_SYSTEM
+            NIGHT_LIGHT, NIGHT_DARK, NIGHT_SYSTEM -> mode
+            else -> NIGHT_DARK
         }
         sp(ctx).edit().putString(KEY_NIGHT, norm).apply()
         applyNightMode(ctx)

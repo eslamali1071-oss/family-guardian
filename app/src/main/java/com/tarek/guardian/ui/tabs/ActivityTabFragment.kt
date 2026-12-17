@@ -47,9 +47,23 @@ class ActivityTabFragment : TabBase() {
 
         b.toggleSection.addOnButtonCheckedListener { _, checkedId, isChecked ->
             if (!isChecked) return@addOnButtonCheckedListener
-            b.groupSecApps.visibility = if (checkedId == R.id.btnSecApps) View.VISIBLE else View.GONE
-            b.groupSecCalls.visibility = if (checkedId == R.id.btnSecCalls) View.VISIBLE else View.GONE
-            b.groupSecLive.visibility = if (checkedId == R.id.btnSecLive) View.VISIBLE else View.GONE
+            val target = when (checkedId) {
+                R.id.btnSecCalls -> b.groupSecCalls
+                R.id.btnSecLive -> b.groupSecLive
+                else -> b.groupSecApps
+            }
+            b.groupSecApps.visibility = if (target == b.groupSecApps) View.VISIBLE else View.GONE
+            b.groupSecCalls.visibility = if (target == b.groupSecCalls) View.VISIBLE else View.GONE
+            b.groupSecLive.visibility = if (target == b.groupSecLive) View.VISIBLE else View.GONE
+            target.animate().cancel()
+            target.alpha = 0f
+            target.translationY = 12f * resources.displayMetrics.density
+            target.animate()
+                .alpha(1f)
+                .translationY(0f)
+                .setDuration(180L)
+                .setInterpolator(androidx.interpolator.view.animation.FastOutSlowInInterpolator())
+                .start()
         }
 
         b.etAppSearch.addTextChangedListener(object : TextWatcher {

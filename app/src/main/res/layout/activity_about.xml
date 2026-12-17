@@ -60,7 +60,7 @@
             android:layout_marginBottom="20dp" />
 
         <!-- ── E-Signature card ── -->
-        <androidx.cardview.widget.CardView
+        <com.google.android.material.card.MaterialCardView
             style="@style/Card.Guardian"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -159,10 +159,10 @@
 
                 </LinearLayout>
             </LinearLayout>
-        </androidx.cardview.widget.CardView>
+        </com.google.android.material.card.MaterialCardView>
 
         <!-- ── Contact info card ── -->
-        <androidx.cardview.widget.CardView
+        <com.google.android.material.card.MaterialCardView
             style="@style/Card.Guardian"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -261,10 +261,10 @@
                 </LinearLayout>
 
             </LinearLayout>
-        </androidx.cardview.widget.CardView>
+        </com.google.android.material.card.MaterialCardView>
 
         <!-- ── App info card ── -->
-        <androidx.cardview.widget.CardView
+        <com.google.android.material.card.MaterialCardView
             style="@style/Card.Guardian"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -301,7 +301,7 @@
                     android:layout_marginTop="12dp" />
 
             </LinearLayout>
-        </androidx.cardview.widget.CardView>
+        </com.google.android.material.card.MaterialCardView>
 
     </LinearLayout>
 </ScrollView>

@@ -45,6 +45,7 @@ class MainActivity : AppCompatActivity() {
     private var attachedAt = 0L
     private var listeningDate = ""
     private var policyLoaded = false
+    private var currentTabId = -1
     private val alerts = ArrayList<Alert>()
     private val events = ArrayList<ActivityEvent>()
 
@@ -75,13 +76,23 @@ class MainActivity : AppCompatActivity() {
             notifPermission.launch(android.Manifest.permission.POST_NOTIFICATIONS)
         }
 
+        if (savedInstanceState != null) {
+            currentTabId = savedInstanceState.getInt(STATE_TAB_ID, b.bottomNav.selectedItemId)
+        }
+
         b.bottomNav.setOnItemSelectedListener { item ->
+            if (item.itemId == currentTabId) return@setOnItemSelectedListener true
+            val oldIdx = if (currentTabId == -1) -1 else tabIndex(currentTabId)
+            val newIdx = tabIndex(item.itemId)
+            currentTabId = item.itemId
             show(
                 when (item.itemId) {
                     R.id.tab_activity -> ActivityTabFragment()
                     R.id.tab_settings -> SettingsTabFragment()
                     else -> DashboardFragment()
-                }
+                },
+                oldIdx,
+                newIdx
             )
             true
         }
@@ -286,6 +297,11 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putInt(STATE_TAB_ID, currentTabId)
+    }
+
     override fun onDestroy() {
         detachListeners()
         super.onDestroy()
@@ -307,10 +323,26 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun show(f: Fragment) {
-        supportFragmentManager.beginTransaction()
-            .replace(R.id.tabContent, f)
-            .commit()
+    private fun tabIndex(id: Int) = when (id) {
+        R.id.tab_dashboard -> 0
+        R.id.tab_activity -> 1
+        R.id.tab_settings -> 2
+        else -> 0
+    }
+
+    private fun show(f: Fragment, oldIdx: Int, newIdx: Int) {
+        val tx = supportFragmentManager.beginTransaction()
+            .setReorderingAllowed(true)
+        if (oldIdx >= 0 && oldIdx != newIdx) {
+            val isRtl = resources.configuration.layoutDirection == android.view.View.LAYOUT_DIRECTION_RTL
+            val slideLeftToRight = if (isRtl) newIdx > oldIdx else newIdx < oldIdx
+            if (slideLeftToRight) {
+                tx.setCustomAnimations(R.anim.tab_enter_backward, R.anim.tab_exit_backward)
+            } else {
+                tx.setCustomAnimations(R.anim.tab_enter_forward, R.anim.tab_exit_forward)
+            }
+        }
+        tx.replace(R.id.tabContent, f).commit()
     }
 
     private fun refreshHeader() {
@@ -595,7 +627,15 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    fun openAbout() = startActivity(Intent(this, AboutActivity::class.java))
+    @Suppress("DEPRECATION")
+    fun openAbout() {
+        startActivity(Intent(this, AboutActivity::class.java))
+        overridePendingTransition(R.anim.page_fade_enter, R.anim.page_fade_exit)
+    }
+
+    companion object {
+        private const val STATE_TAB_ID = "state_tab_id"
+    }
 
     fun requestNoDoze() {
         try {

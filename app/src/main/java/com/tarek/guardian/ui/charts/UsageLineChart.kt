@@ -2,11 +2,13 @@ package com.tarek.guardian.ui.charts
 
 import android.content.Context
 import android.graphics.Canvas
-import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Path
 import android.util.AttributeSet
 import android.view.View
+import androidx.core.content.ContextCompat
+import com.tarek.guardian.R
+import com.tarek.guardian.ThemeManager
 
 /**
  * Simple usage line chart - 7 days, no external library.
@@ -21,20 +23,21 @@ class UsageLineChart @JvmOverloads constructor(
     var data: List<Pair<String, Float>> = emptyList()
         set(value) { field = value; invalidate() }
 
+    private val lineColor = ThemeManager.secondaryColor(ctx)
     private val linePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.parseColor("#00897B")
+        color = lineColor
         style = Paint.Style.STROKE
         strokeWidth = 6f
     }
     private val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.parseColor("#4D00897B")
+        color = (lineColor and 0x00FFFFFF) or 0x4D000000
         style = Paint.Style.FILL
     }
     private val pointPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.parseColor("#F9A825")
+        color = ContextCompat.getColor(ctx, R.color.tertiary)
     }
     private val labelPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.parseColor("#3E5852")
+        color = ContextCompat.getColor(ctx, R.color.on_surface_variant)
         textSize = 28f
         textAlign = Paint.Align.CENTER
     }

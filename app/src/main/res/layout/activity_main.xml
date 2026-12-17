@@ -34,9 +34,9 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/app_name"
-                android:textSize="19sp"
-                android:textStyle="bold"
-                android:textColor="?attr/colorPrimary" />
+                android:fontFamily="@font/beiruti_extrabold"
+                android:textSize="23sp"
+                android:textColor="@color/on_surface" />
 
             <TextView
                 android:id="@+id/tvHeaderSub"
@@ -48,23 +48,26 @@
 
         <TextView
             android:id="@+id/tvQr"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
             android:text="⊞"
-            android:textSize="21sp"
-            android:textColor="?attr/colorPrimary"
-            android:padding="8dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
+            android:textSize="18sp"
+            android:textColor="@color/on_surface"
+            android:gravity="center"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/bg_header_circle"
+            android:foreground="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/show_qr_code" />
 
         <TextView
             android:id="@+id/tvBell"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
             android:text="🔔"
-            android:textSize="19sp"
-            android:padding="8dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
+            android:textSize="16sp"
+            android:gravity="center"
+            android:background="@drawable/bg_header_circle"
+            android:foreground="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/cd_notifications" />
     </LinearLayout>
 
@@ -95,12 +98,17 @@
         android:layout_weight="1" />
 
     <!-- ══ Bottom navigation (3 clean tabs) ══ -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/outline_variant" />
+
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottomNav"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/surface_card"
-        app:elevation="8dp"
+        app:elevation="0dp"
         app:labelVisibilityMode="labeled"
         app:itemActiveIndicatorStyle="@style/NavIndicator"
         app:itemIconTint="@color/nav_item"

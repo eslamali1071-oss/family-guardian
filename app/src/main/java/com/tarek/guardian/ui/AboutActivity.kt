@@ -193,6 +193,12 @@ class AboutActivity : AppCompatActivity() {
         return super.onOptionsItemSelected(item)
     }
 
+    @Suppress("DEPRECATION")
+    override fun finish() {
+        super.finish()
+        overridePendingTransition(R.anim.page_fade_enter, R.anim.page_fade_exit)
+    }
+
     companion object {
         private const val PREFS   = "about_prefs"
         private const val KEY_SIG = "e_signature_base64"

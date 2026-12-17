@@ -41,7 +41,7 @@ class ProgressRingView @JvmOverloads constructor(
         style = Paint.Style.STROKE
         strokeWidth = strokeWidthPx
         strokeCap = Paint.Cap.ROUND
-        color = ThemeManager.primaryColor(context)
+        color = ThemeManager.secondaryColor(context)
     }
 
     private val bounds = RectF()
@@ -50,7 +50,7 @@ class ProgressRingView @JvmOverloads constructor(
         arcPaint.color = when {
             progress >= 1f   -> ContextCompat.getColor(context, R.color.error)
             progress >= 0.8f -> ContextCompat.getColor(context, R.color.tertiary)
-            else             -> ThemeManager.primaryColor(context)
+            else             -> ThemeManager.secondaryColor(context)
         }
     }
 

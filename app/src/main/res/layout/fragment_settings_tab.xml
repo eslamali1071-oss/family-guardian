@@ -13,7 +13,7 @@
         android:orientation="vertical">
 
         <!-- 1. Screen Time & Schedules -->
-        <androidx.cardview.widget.CardView
+        <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardSetSchedule"
             style="@style/Card.Guardian"
             android:layout_width="match_parent"
@@ -63,10 +63,10 @@
                     android:textSize="22sp"
                     android:textColor="@color/on_surface_variant" />
             </LinearLayout>
-        </androidx.cardview.widget.CardView>
+        </com.google.android.material.card.MaterialCardView>
 
         <!-- 2. Call Filtering & Numbers -->
-        <androidx.cardview.widget.CardView
+        <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardSetCalls"
             style="@style/Card.Guardian"
             android:layout_width="match_parent"
@@ -116,10 +116,10 @@
                     android:textSize="22sp"
                     android:textColor="@color/on_surface_variant" />
             </LinearLayout>
-        </androidx.cardview.widget.CardView>
+        </com.google.android.material.card.MaterialCardView>
 
         <!-- 3. Safe Zones -->
-        <androidx.cardview.widget.CardView
+        <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardSetZones"
             style="@style/Card.Guardian"
             android:layout_width="match_parent"
@@ -169,10 +169,10 @@
                     android:textSize="22sp"
                     android:textColor="@color/on_surface_variant" />
             </LinearLayout>
-        </androidx.cardview.widget.CardView>
+        </com.google.android.material.card.MaterialCardView>
 
         <!-- 4. Safe Browsing & Device Controls -->
-        <androidx.cardview.widget.CardView
+        <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardSetWeb"
             style="@style/Card.Guardian"
             android:layout_width="match_parent"
@@ -222,10 +222,10 @@
                     android:textSize="22sp"
                     android:textColor="@color/on_surface_variant" />
             </LinearLayout>
-        </androidx.cardview.widget.CardView>
+        </com.google.android.material.card.MaterialCardView>
 
         <!-- 5. Rewards -->
-        <androidx.cardview.widget.CardView
+        <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardSetRewards"
             style="@style/Card.Guardian"
             android:layout_width="match_parent"
@@ -275,10 +275,10 @@
                     android:textSize="22sp"
                     android:textColor="@color/on_surface_variant" />
             </LinearLayout>
-        </androidx.cardview.widget.CardView>
+        </com.google.android.material.card.MaterialCardView>
 
         <!-- 6. Family, Devices, PIN & Language -->
-        <androidx.cardview.widget.CardView
+        <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardSetFamily"
             style="@style/Card.Guardian"
             android:layout_width="match_parent"
@@ -328,10 +328,10 @@
                     android:textSize="22sp"
                     android:textColor="@color/on_surface_variant" />
             </LinearLayout>
-        </androidx.cardview.widget.CardView>
+        </com.google.android.material.card.MaterialCardView>
 
         <!-- 7. Appearance, Dark Mode & GitHub Updates -->
-        <androidx.cardview.widget.CardView
+        <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardSetAppearance"
             style="@style/Card.Guardian"
             android:layout_width="match_parent"
@@ -381,6 +381,6 @@
                     android:textSize="22sp"
                     android:textColor="@color/on_surface_variant" />
             </LinearLayout>
-        </androidx.cardview.widget.CardView>
+        </com.google.android.material.card.MaterialCardView>
     </LinearLayout>
 </ScrollView>

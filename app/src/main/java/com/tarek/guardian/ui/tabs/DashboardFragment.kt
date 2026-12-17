@@ -101,6 +101,8 @@ class DashboardFragment : TabBase() {
             ).show()
             refreshNotifWarning()
         }
+
+        animateCardsIn((view as? ViewGroup)?.getChildAt(0) as? ViewGroup)
     }
 
     override fun onResume() {
@@ -181,7 +183,7 @@ class DashboardFragment : TabBase() {
         b.tvConnection.text = if (s.isOnline) L10n.s(R.string.online) else L10n.s(R.string.offline)
         if (ctx != null) {
             b.tvConnection.setTextColor(
-                ctx.getColor(if (s.isOnline) R.color.status_ok else R.color.on_surface_variant)
+                ctx.getColor(if (s.isOnline) R.color.hero_status_ok else R.color.hero_on_surface_muted)
             )
         }
         b.tvBattery.text = when {
@@ -226,10 +228,10 @@ class DashboardFragment : TabBase() {
                 b.tvProtectionPill.text = L10n.s(
                     if (s.externalVpn) R.string.dash_vpn_external else R.string.dash_protection_ok
                 )
-                if (ctx != null) b.tvProtectionPill.setTextColor(ctx.getColor(R.color.status_ok))
+                if (ctx != null) b.tvProtectionPill.setTextColor(ctx.getColor(R.color.hero_status_ok))
             } else {
                 b.tvProtectionPill.text = missing.joinToString("\n")
-                if (ctx != null) b.tvProtectionPill.setTextColor(ctx.getColor(R.color.error))
+                if (ctx != null) b.tvProtectionPill.setTextColor(ctx.getColor(R.color.hero_error))
             }
         }
 
@@ -244,6 +246,17 @@ class DashboardFragment : TabBase() {
         b.btnToggleLock.text = L10n.s(if (locked) R.string.unlock else R.string.lock)
         b.btnToggleLock.backgroundTintList = ColorStateList.valueOf(
             if (locked) ThemeManager.secondaryColor(ctx) else ThemeManager.primaryColor(ctx)
+        )
+        b.btnToggleLock.setTextColor(
+            if (locked) {
+                com.google.android.material.color.MaterialColors.getColor(
+                    ctx, com.google.android.material.R.attr.colorOnSecondary, ctx.getColor(R.color.on_secondary)
+                )
+            } else {
+                com.google.android.material.color.MaterialColors.getColor(
+                    ctx, com.google.android.material.R.attr.colorOnPrimary, ctx.getColor(R.color.on_primary)
+                )
+            }
         )
 
         val now = System.currentTimeMillis()

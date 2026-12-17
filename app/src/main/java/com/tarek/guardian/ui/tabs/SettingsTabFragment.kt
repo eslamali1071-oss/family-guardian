@@ -23,6 +23,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.core.content.res.ResourcesCompat
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority
 import com.google.android.gms.tasks.CancellationTokenSource
@@ -106,6 +107,7 @@ class SettingsTabFragment : TabBase() {
         b.cardSetRewards.setOnClickListener { openRewardsSheet() }
         b.cardSetFamily.setOnClickListener { openFamilySheet() }
         b.cardSetAppearance.setOnClickListener { openAppearanceAndUpdatesSheet() }
+        animateCardsIn((view as? ViewGroup)?.getChildAt(0) as? ViewGroup)
     }
 
     override fun render(s: GuardianState.Snapshot) {
@@ -1057,9 +1059,9 @@ class SettingsTabFragment : TabBase() {
         }
         root.addView(TextView(ctx).apply {
             text = title
-            textSize = 18f
-            setTypeface(null, android.graphics.Typeface.BOLD)
-            setTextColor(ThemeManager.primaryColor(ctx))
+            textSize = 21f
+            typeface = ResourcesCompat.getFont(ctx, R.font.beiruti_bold)
+            setTextColor(ctx.getColor(R.color.on_surface))
             setPadding(0, 0, 0, dp(ctx, 10))
         })
         val body = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL }
@@ -1072,8 +1074,8 @@ class SettingsTabFragment : TabBase() {
     private fun sectionLabel(ctx: Context, text: String) = TextView(ctx).apply {
         this.text = text
         textSize = 12f
-        setTypeface(null, android.graphics.Typeface.BOLD)
-        setTextColor(ThemeManager.primaryColor(ctx))
+        typeface = ResourcesCompat.getFont(ctx, R.font.ibm_plex_sans_arabic_semibold)
+        setTextColor(ctx.getColor(R.color.on_surface_variant))
         setPadding(0, dp(ctx, 14), 0, dp(ctx, 4))
     }
 

@@ -69,7 +69,7 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
 
-                <androidx.cardview.widget.CardView
+                <com.google.android.material.card.MaterialCardView
                     style="@style/Card.Guardian"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content">
@@ -103,9 +103,9 @@
                             android:paddingTop="8dp"
                             android:text="@string/no_usage_yet" />
                     </LinearLayout>
-                </androidx.cardview.widget.CardView>
+                </com.google.android.material.card.MaterialCardView>
 
-                <androidx.cardview.widget.CardView
+                <com.google.android.material.card.MaterialCardView
                     style="@style/Card.Guardian"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content">
@@ -181,7 +181,7 @@
                             android:layout_height="wrap_content"
                             android:orientation="vertical" />
                     </LinearLayout>
-                </androidx.cardview.widget.CardView>
+                </com.google.android.material.card.MaterialCardView>
             </LinearLayout>
 
             <!-- ══ Section 2: Calls, Places & Alerts ══ -->
@@ -192,7 +192,7 @@
                 android:orientation="vertical"
                 android:visibility="gone">
 
-                <androidx.cardview.widget.CardView
+                <com.google.android.material.card.MaterialCardView
                     style="@style/Card.Guardian"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content">
@@ -225,9 +225,9 @@
                             android:orientation="vertical"
                             android:paddingTop="6dp" />
                     </LinearLayout>
-                </androidx.cardview.widget.CardView>
+                </com.google.android.material.card.MaterialCardView>
 
-                <androidx.cardview.widget.CardView
+                <com.google.android.material.card.MaterialCardView
                     style="@style/Card.Guardian"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content">
@@ -269,9 +269,9 @@
                             android:layout_marginTop="8dp"
                             android:visibility="gone" />
                     </LinearLayout>
-                </androidx.cardview.widget.CardView>
+                </com.google.android.material.card.MaterialCardView>
 
-                <androidx.cardview.widget.CardView
+                <com.google.android.material.card.MaterialCardView
                     style="@style/Card.Guardian"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content">
@@ -297,7 +297,7 @@
                             android:paddingTop="10dp"
                             android:text="@string/nothing_yet" />
                     </LinearLayout>
-                </androidx.cardview.widget.CardView>
+                </com.google.android.material.card.MaterialCardView>
             </LinearLayout>
 
             <!-- ══ Section 3: Live Activity Feed ══ -->
@@ -308,7 +308,7 @@
                 android:orientation="vertical"
                 android:visibility="gone">
 
-                <androidx.cardview.widget.CardView
+                <com.google.android.material.card.MaterialCardView
                     style="@style/Card.Guardian"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content">
@@ -350,7 +350,7 @@
                             android:layout_height="wrap_content"
                             android:paddingTop="6dp" />
                     </LinearLayout>
-                </androidx.cardview.widget.CardView>
+                </com.google.android.material.card.MaterialCardView>
 
                 <TextView
                     android:id="@+id/tvLiveHint"

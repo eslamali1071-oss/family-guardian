@@ -1,54 +1,52 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!--
-      Family Guardian v6.4 Default Palette — TaNa Lab Identity.
-      Surface #F7F9FC, Text Navy #0B192C, Primary Teal #0096C7/#00B4D8,
-      Focal Accent Orange #F15A24, Gold #F4A261.
-    -->
-
-    <!-- Primary — TaNa Lab Teal (deepened slightly on light surfaces for crisp WCAG contrast) -->
-    <color name="primary">#0096C7</color>
-    <color name="primary_dark">#0077B6</color>
-    <color name="primary_container">#D6F4FA</color>
+    <!-- Light Theme — Exact Jeebty TaNa Lab Crisp Surface, Dark Navy Hero & Focal Orange -->
+    <color name="primary">#F15A24</color>
+    <color name="primary_dark">#D44816</color>
+    <color name="primary_container">#FDECE4</color>
     <color name="on_primary">#FFFFFF</color>
-    <color name="on_primary_container">#0B192C</color>
+    <color name="on_primary_container">#B83B0E</color>
 
-    <!-- Secondary — TaNa Lab Orange focal accent -->
-    <color name="secondary">#F15A24</color>
-    <color name="secondary_dark">#D94814</color>
-    <color name="secondary_container">#FFE7DC</color>
+    <color name="secondary">#0092B3</color>
+    <color name="secondary_dark">#007693</color>
+    <color name="secondary_container">#E0F5FA</color>
     <color name="on_secondary">#FFFFFF</color>
-    <color name="on_secondary_container">#7C2206</color>
+    <color name="on_secondary_container">#005F75</color>
 
-    <!-- Tertiary — TaNa Lab Warm Gold -->
-    <color name="tertiary">#D97706</color>
-    <color name="tertiary_container">#FEF3C7</color>
+    <color name="tertiary">#D4792B</color>
+    <color name="tertiary_container">#FEF3E6</color>
     <color name="on_tertiary">#FFFFFF</color>
-    <color name="on_tertiary_container">#78350F</color>
+    <color name="on_tertiary_container">#7A3E0A</color>
 
-    <!-- Semantic healthy / online status -->
     <color name="status_ok">#059669</color>
 
-    <!-- Error -->
-    <color name="error">#DC2626</color>
-    <color name="error_container">#FEE2E2</color>
+    <color name="error">#D93848</color>
+    <color name="error_container">#FDECEE</color>
     <color name="on_error">#FFFFFF</color>
-    <color name="on_error_container">#7F1D1D</color>
+    <color name="on_error_container">#8A1C28</color>
 
-    <!-- Surfaces — Official TaNa Lab light badge surface #F7F9FC & crisp white cards -->
-    <color name="background">#F7F9FC</color>
-    <color name="surface">#F7F9FC</color>
+    <color name="background">#F4F7FB</color>
+    <color name="surface">#F4F7FB</color>
     <color name="surface_card">#FFFFFF</color>
     <color name="surface_container_low">#EEF3F9</color>
-    <color name="surface_container">#E2EAF4</color>
-    <color name="surface_container_high">#CBD8E8</color>
-    <color name="surface_variant">#E2EAF4</color>
+    <color name="surface_container">#E8EFF7</color>
+    <color name="surface_container_high">#D6E1EF</color>
+    <color name="surface_variant">#E8EFF7</color>
 
-    <!-- Text — TaNa Lab Navy #0B192C -->
     <color name="on_surface">#0B192C</color>
-    <color name="on_surface_variant">#3E5573</color>
-    <color name="outline">#647A96</color>
-    <color name="outline_variant">#C7D5E6</color>
+    <color name="on_surface_variant">#546A85</color>
+    <color name="outline">#8BA0BA</color>
+    <color name="outline_variant">#D6E1EF</color>
+
+    <!-- Hero Card tokens (stays Dark Navy #0B192C even in Light Mode, matching Jeebty) -->
+    <color name="hero_bg">#0B192C</color>
+    <color name="hero_glow">#6600B4D8</color>
+    <color name="hero_border">#1E355A</color>
+    <color name="hero_on_surface">#FFFFFF</color>
+    <color name="hero_on_surface_muted">#94A8C4</color>
+    <color name="hero_pill_bg">#182D4D</color>
+    <color name="hero_status_ok">#2DD4BF</color>
+    <color name="hero_error">#FF7B80</color>
 
     <color name="white">#FFFFFFFF</color>
     <color name="black">#FF000000</color>

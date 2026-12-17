@@ -3,7 +3,9 @@ package com.tarek.guardian.ui.tabs
 import android.os.Bundle
 import android.util.Log
 import android.view.View
+import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.interpolator.view.animation.FastOutSlowInInterpolator
 import com.tarek.guardian.ui.GuardianState
 import com.tarek.guardian.ui.MainActivity
 
@@ -58,6 +60,29 @@ abstract class TabBase : Fragment() {
     }
 
     protected fun fmt(minutes: Int) = GuardianState.formatDuration(minutes)
+
+    /** Subtle staggered entrance glide for top-level cards, capped at 4 visible children. */
+    protected fun animateCardsIn(container: ViewGroup?) {
+        container ?: return
+        val offsetPx = 14f * container.resources.displayMetrics.density
+        val interp = FastOutSlowInInterpolator()
+        var animated = 0
+        for (i in 0 until container.childCount) {
+            val child = container.getChildAt(i)
+            if (child.visibility != View.VISIBLE) continue
+            child.alpha = 0f
+            child.translationY = offsetPx
+            child.animate()
+                .alpha(1f)
+                .translationY(0f)
+                .setStartDelay(animated * 30L)
+                .setDuration(180L)
+                .setInterpolator(interp)
+                .start()
+            animated++
+            if (animated >= 4) break
+        }
+    }
 
     companion object {
         private const val TAG = "GuardianTab"
