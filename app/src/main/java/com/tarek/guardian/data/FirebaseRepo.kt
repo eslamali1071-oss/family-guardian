@@ -427,6 +427,71 @@ object FirebaseRepo {
             .addOnFailureListener { e -> Log.e(TAG, "trimEvents failed: ${e.message}") }
     }
 
+    // ---- Notifications (WhatsApp) ----------------------------------------
+
+    /**
+     * Appends one forwarded notification. Written by the child, read by the
+     * parent; [trimNotifications] keeps the list bounded.
+     */
+    fun pushNotification(code: String, appPkg: String, sender: String, text: String, ts: Long) {
+        if (code.isBlank()) return
+        val row = mapOf(
+            "app" to appPkg,
+            "sender" to sender,
+            "text" to text,
+            "ts" to (if (ts == 0L) System.currentTimeMillis() else ts)
+        )
+        root(code).child("notifications").push().setValue(row)
+            .addOnFailureListener { e -> Log.e(TAG, "pushNotification failed: ${e.message}") }
+    }
+
+    /** Newest [limit] notifications, oldest first. */
+    fun listenNotifications(
+        code: String,
+        limit: Int = 60,
+        onData: (List<NotifRecord>) -> Unit
+    ): ValueEventListener {
+        val ref = root(code).child("notifications").orderByChild("ts").limitToLast(limit)
+        val l = object : ValueEventListener {
+            override fun onDataChange(s: DataSnapshot) {
+                onData(s.children.mapNotNull { c ->
+                    try {
+                        c.getValue(NotifRecord::class.java)?.also { if (it.id.isBlank()) it.id = c.key ?: "" }
+                    } catch (e: Exception) {
+                        Log.e(TAG, "notifications/$code: failed to parse, skipping: ${e.message}")
+                        null
+                    }
+                })
+            }
+
+            override fun onCancelled(e: DatabaseError) {
+                Log.e(TAG, "notifications/$code: ${e.message}")
+            }
+        }
+        ref.addValueEventListener(l)
+        return l
+    }
+
+    fun detachNotifications(code: String, l: ValueEventListener) =
+        root(code).child("notifications").orderByChild("ts").limitToLast(60).removeEventListener(l)
+
+    /** Keeps only the newest [keep] notifications so the free plan is never filled. */
+    fun trimNotifications(code: String, keep: Int = 200) {
+        if (code.isBlank()) return
+        root(code).child("notifications").orderByChild("ts").limitToLast(keep).get()
+            .addOnSuccessListener { newest ->
+                val keepIds = newest.children.mapNotNull { it.key }.toSet()
+                root(code).child("notifications").get().addOnSuccessListener { all ->
+                    val doomed = all.children.mapNotNull { it.key }.filter { it !in keepIds }
+                    if (doomed.isNotEmpty()) {
+                        val updates = doomed.associate { "$it" to null as Any? }
+                        root(code).child("notifications").updateChildren(updates)
+                    }
+                }
+            }
+            .addOnFailureListener { e -> Log.e(TAG, "trimNotifications failed: ${e.message}") }
+    }
+
     // ---------- Reports (child -> parent) ----------
 
     /** Bijective key encoding for Android package names (RTDB forbids '.'). */

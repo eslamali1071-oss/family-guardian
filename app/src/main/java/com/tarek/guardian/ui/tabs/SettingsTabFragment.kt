@@ -42,7 +42,9 @@ import com.tarek.guardian.alerts.AlertNotifier
 import com.tarek.guardian.calls.NumberUtils
 import com.tarek.guardian.data.CallMode
 import com.tarek.guardian.data.GeoZone
+import com.tarek.guardian.data.FirebaseRepo
 import com.tarek.guardian.data.LockCalls
+import com.tarek.guardian.data.NotifRecord
 import com.tarek.guardian.data.Policy
 import com.tarek.guardian.data.RewardTask
 import com.tarek.guardian.data.ScheduleRule
@@ -51,7 +53,10 @@ import com.tarek.guardian.monitor.ScheduleEvaluator
 import com.tarek.guardian.ui.AgePresets
 import com.tarek.guardian.ui.GuardianState
 import com.tarek.guardian.update.UpdateManager
+import java.text.SimpleDateFormat
 import java.util.Calendar
+import java.util.Date
+import java.util.Locale
 
 /**
  * Tab 3 — Clean 6-card Settings Hub. Each card summarizes current rules and
@@ -107,6 +112,8 @@ class SettingsTabFragment : TabBase() {
         b.cardSetRewards.setOnClickListener { openRewardsSheet() }
         b.cardSetFamily.setOnClickListener { openFamilySheet() }
         b.cardSetAppearance.setOnClickListener { openAppearanceAndUpdatesSheet() }
+        b.cardNotif.setOnClickListener { openNotificationsSheet() }
+        b.tvSumNotif.text = L10n.s(R.string.notif_card_caption)
         animateCardsIn((view as? ViewGroup)?.getChildAt(0) as? ViewGroup)
     }
 
@@ -1049,6 +1056,64 @@ class SettingsTabFragment : TabBase() {
     }
 
     // ── Sheet & View Builders ────────────────────────────────────────────────
+
+    /**
+     * WhatsApp notifications forwarded by the child phone: sender line and the
+     * notification text, newest first. Read-only, and labelled as notifications
+     * so nobody mistakes it for the chat itself.
+     */
+    private fun openNotificationsSheet() {
+        val ctx = context ?: return
+        val code = GuardianState.snapshot.code
+        val (dlg, body) = makeSheet(ctx, L10n.s(R.string.notif_sheet_title))
+        body.addView(captionView(ctx, L10n.s(R.string.notif_sheet_note)))
+
+        val empty = captionView(ctx, L10n.s(R.string.notif_empty))
+        val list = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL }
+        body.addView(empty)
+        body.addView(list)
+
+        if (code.isBlank()) {
+            dlg.show()
+            return
+        }
+
+        val fmt = SimpleDateFormat("dd/MM HH:mm", Locale.getDefault())
+        val listener = FirebaseRepo.listenNotifications(code) { rows ->
+            list.post {
+                if (_b == null) return@post
+                list.removeAllViews()
+                empty.visibility = if (rows.isEmpty()) View.VISIBLE else View.GONE
+                rows.sortedByDescending { it.ts }.forEach { list.addView(notifRow(ctx, it, fmt)) }
+            }
+        }
+        dlg.setOnDismissListener {
+            activeSheetRefresh = null
+            FirebaseRepo.detachNotifications(code, listener)
+        }
+        dlg.show()
+    }
+
+    private fun notifRow(ctx: Context, r: NotifRecord, fmt: SimpleDateFormat): View {
+        val appName = if (r.app == "com.whatsapp.w4b") L10n.s(R.string.notif_whatsapp_business)
+        else L10n.s(R.string.notif_whatsapp)
+        val who = r.sender.ifBlank { appName }
+        return LinearLayout(ctx).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(0, dp(ctx, 10), 0, dp(ctx, 10))
+            addView(TextView(ctx).apply {
+                text = "$who  ·  $appName  ·  ${fmt.format(Date(r.ts))}"
+                textSize = 13f
+                setTextColor(ctx.getColor(R.color.on_surface_variant))
+            })
+            addView(TextView(ctx).apply {
+                text = r.text
+                textSize = 15f
+                setTextColor(ctx.getColor(R.color.on_surface))
+                setPadding(0, dp(ctx, 2), 0, 0)
+            })
+        }
+    }
 
     private fun makeSheet(ctx: Context, title: String): Pair<BottomSheetDialog, LinearLayout> {
         val dlg = BottomSheetDialog(ctx)

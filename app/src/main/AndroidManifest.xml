@@ -142,6 +142,18 @@
         <!-- Parent-side alert listener. Keeps a database listener alive so an SOS
              or unknown caller still reaches the parent when the app is closed.
              Device-to-device push is not possible on the free Firebase plan. -->
+        <!-- Forwards WhatsApp notification sender + text to the parent.
+             Notifications only: no chat reading, no root, no screen scraping. -->
+        <service
+            android:name=".monitor.GuardianNotificationListener"
+            android:exported="true"
+            android:label="@string/notif_listener_label"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
         <service
             android:name=".alerts.ParentAlertService"
             android:exported="false"

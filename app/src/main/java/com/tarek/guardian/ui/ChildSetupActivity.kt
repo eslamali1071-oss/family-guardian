@@ -136,6 +136,14 @@ class ChildSetupActivity : AppCompatActivity() {
             com.tarek.guardian.update.UpdateManager.checkAndPrompt(this, manual = true)
         }
 
+        b.btnPermNotifications.setOnClickListener {
+            try {
+                startActivity(Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS"))
+            } catch (e: Exception) {
+                Toast.makeText(this, getString(R.string.notif_missing), Toast.LENGTH_LONG).show()
+            }
+        }
+
         b.btnSos.setOnClickListener { confirmSos() }
     }
 
@@ -149,12 +157,23 @@ class ChildSetupActivity : AppCompatActivity() {
         com.tarek.guardian.update.UpdateManager.resumePendingInstall(this)
         requestsPanel.attach()
         b.tvCallScreeningStatus.text = getString(R.string.call_filtering_status, CallScreeningRole.statusText(this))
+        b.btnPermNotifications.text = getString(
+            if (notificationAccessGranted()) R.string.notif_granted else R.string.notif_missing
+        )
         b.tvProtectionStatus.text = protectionSummary()
         renderGrantStatus()
         policyMgr.applyBaselineOwnerPolicies()
 
         val code = Prefs.getPairCode(this)
         if (!code.isNullOrBlank()) b.tvStatus.text = getString(R.string.pair_current, code)
+    }
+
+    /** True when the user has ticked this app in the system notification-access list. */
+    private fun notificationAccessGranted(): Boolean = try {
+        androidx.core.app.NotificationManagerCompat.getEnabledListenerPackages(this)
+            .contains(packageName)
+    } catch (e: Exception) {
+        false
     }
 
     private fun toggleSetup() {

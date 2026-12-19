@@ -5,6 +5,21 @@ import com.tarek.guardian.R
 import com.tarek.guardian.L10n
 import java.util.Calendar
 
+/**
+ * One notification that appeared on the child phone, as forwarded by
+ * [com.tarek.guardian.monitor.GuardianNotificationListener].
+ *
+ * It is a notification, not a message: only what the shade already showed.
+ */
+@IgnoreExtraProperties
+data class NotifRecord(
+    var id: String = "",
+    var app: String = "",      // package name: com.whatsapp / com.whatsapp.w4b
+    var sender: String = "",   // notification title (contact or group name)
+    var text: String = "",     // notification text, capped at 500 chars
+    var ts: Long = 0L
+)
+
 /** A one-shot instruction from parent to child device. */
 @IgnoreExtraProperties
 data class Command(

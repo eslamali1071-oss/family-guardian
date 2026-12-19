@@ -620,4 +620,16 @@
     <string name="set_pin_for_power_title">Set a Parent PIN</string>
     <string name="set_pin_for_power_body">Set a 4+ digit Parent PIN so only you can unlock the Power Off / Restart menu on your child\'s phone.</string>
     <string name="lock_sent_set_pin_tip">Lock sent. Tip: set a Parent PIN in Settings to allow PIN override for Power Off.</string>
+
+    <string name="notif_card_title">WhatsApp notifications</string>
+    <string name="notif_card_caption">Sender and message text, as they appeared on the phone</string>
+    <string name="notif_sheet_title">WhatsApp notifications</string>
+    <string name="notif_sheet_note">These are notifications that appeared on the child phone, not the full chat. Sender and text only.</string>
+    <string name="notif_empty">No notifications yet. They start arriving once notification access is allowed on the child phone.</string>
+    <string name="notif_listener_label">Guardian notifications</string>
+    <string name="step_notifications">Allow notification access (WhatsApp)</string>
+    <string name="notif_granted">Notification access: allowed</string>
+    <string name="notif_missing">Notification access: not allowed yet</string>
+    <string name="notif_whatsapp">WhatsApp</string>
+    <string name="notif_whatsapp_business">WhatsApp Business</string>
 </resources>

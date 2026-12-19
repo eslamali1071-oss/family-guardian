@@ -58,6 +58,11 @@
           ".write": "auth != null && data.parent().child('members').child(auth.uid).exists()"
         },
 
+        "notifications": {
+          ".indexOn": ["ts"],
+          ".write": "auth != null && data.parent().child('members').child(auth.uid).exists()"
+        },
+
         "info": {
           ".write": "auth != null && data.parent().child('members').child(auth.uid).exists()"
         },

@@ -690,4 +690,16 @@
     <string name="set_pin_for_power_title">ظبط كود الأهل</string>
     <string name="set_pin_for_power_body">ظبط كود أهل من 4 أرقام أو أكتر عشان انت بس اللي تقدر تفتح قائمة القفل والريستارت على تليفون ابنك.</string>
     <string name="lock_sent_set_pin_tip">القفل اتبعت. نصيحة: ظبط كود أهل من الإعدادات عشان تسمح بالكود لقائمة الطاقة.</string>
+
+    <string name="notif_card_title">إشعارات واتساب</string>
+    <string name="notif_card_caption">اسم المرسل ونص الإشعار زي ما ظهروا على التليفون</string>
+    <string name="notif_sheet_title">إشعارات واتساب</string>
+    <string name="notif_sheet_note">دي إشعارات ظهرت على تليفون الابن، مش المحادثة الكاملة. المرسل والنص بس.</string>
+    <string name="notif_empty">مفيش إشعارات لسه. هتبدأ توصل بعد ما تسمح بقراءة الإشعارات على تليفون الابن.</string>
+    <string name="notif_listener_label">إشعارات المراقبة</string>
+    <string name="step_notifications">السماح بقراءة الإشعارات (واتساب)</string>
+    <string name="notif_granted">قراءة الإشعارات: مسموحة</string>
+    <string name="notif_missing">قراءة الإشعارات: مش مسموحة لسه</string>
+    <string name="notif_whatsapp">واتساب</string>
+    <string name="notif_whatsapp_business">واتساب بزنس</string>
 </resources>
