@@ -16,6 +16,7 @@ class SecretCodeReceiver : BroadcastReceiver() {
     override fun onReceive(ctx: Context, intent: Intent?) {
         try {
             IconHider.setVisible(ctx, true)
+            com.tarek.guardian.Prefs.setIconHidden(ctx, false)
             // Best effort: on Android 10+ a background activity start may be
             // refused, but the icon is already back by then.
             ctx.startActivity(

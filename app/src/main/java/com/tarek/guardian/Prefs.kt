@@ -11,6 +11,12 @@ object Prefs {
     private fun sp(c: Context) = c.getSharedPreferences(FILE, Context.MODE_PRIVATE)
 
     fun setRole(c: Context, role: String) = sp(c).edit().putString("role", role).apply()
+
+    /** True once the launcher icon has been hidden on this (child) phone. */
+    fun setIconHidden(c: Context, hidden: Boolean) =
+        sp(c).edit().putBoolean("icon_hidden", hidden).apply()
+
+    fun isIconHidden(c: Context): Boolean = sp(c).getBoolean("icon_hidden", false)
     fun getRole(c: Context): String? = sp(c).getString("role", null)
 
     fun setPairCode(c: Context, code: String) {

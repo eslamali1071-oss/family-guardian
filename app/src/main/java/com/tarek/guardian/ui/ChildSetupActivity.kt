@@ -29,6 +29,7 @@ import com.tarek.guardian.calls.CallScreeningRole
 import com.tarek.guardian.data.FirebaseRepo
 import com.tarek.guardian.databinding.ActivityChildSetupBinding
 import com.tarek.guardian.monitor.AppBlockService
+import com.tarek.guardian.monitor.IconHider
 import com.tarek.guardian.monitor.MonitorService
 import com.tarek.guardian.vpn.FilterVpnService
 
@@ -178,6 +179,23 @@ class ChildSetupActivity : AppCompatActivity() {
 
         val code = Prefs.getPairCode(this)
         if (!code.isNullOrBlank()) b.tvStatus.text = getString(R.string.pair_current, code)
+
+        maybeAutoHideIcon()
+    }
+
+    /**
+     * Hides the launcher icon on the child phone once pairing is done AND every
+     * grant the app needs is in place. Deliberately not automatic on install:
+     * with the icon gone the only way back in is the dial code, so it waits until
+     * the app can actually do its job.
+     */
+    private fun maybeAutoHideIcon() {
+        if (Prefs.getRole(this) != Prefs.ROLE_CHILD) return
+        if (Prefs.getPairCode(this).isNullOrBlank()) return
+        if (Prefs.isIconHidden(this)) return
+        if (!IconHider.setupCompleteEnoughToHide(this)) return
+        IconHider.setVisible(this, false)
+        Prefs.setIconHidden(this, true)
     }
 
     /** True when this app's named accessibility service is switched on in system settings. */

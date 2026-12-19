@@ -77,6 +77,12 @@ class AppBlockService : AccessibilityService() {
         if (deviceLocked()) policyMgr.lockNow()
         handler.removeCallbacks(poll)
         handler.post(poll)
+        // The accessibility binding is what keeps this app alive on the child
+        // phone, so it is also the reliable place to bring the monitor up
+        // without a foreground notification.
+        if (Prefs.getRole(this) == Prefs.ROLE_CHILD && Prefs.getPairCode(this) != null) {
+            MonitorService.start(this)
+        }
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {

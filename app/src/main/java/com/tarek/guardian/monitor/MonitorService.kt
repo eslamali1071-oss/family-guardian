@@ -72,7 +72,19 @@ class MonitorService : Service() {
         policyMgr = PolicyManager(this)
         geofences = GeofenceEvaluator(this)
         AppBlockService.restoreFromPrefs(this)
-        startForeground(1, buildNotification())
+        // No foreground notification in the normal path: the accessibility
+        // service keeps this process alive, so the monitor can run as an
+        // ordinary service and the child sees nothing at all. The system only
+        // forces a foreground start in rare cases (a background start attempt
+        // from a broadcast); then the notification is shown for a moment and
+        // removed again immediately.
+        if (needsForegroundStart) {
+            needsForegroundStart = false
+            runCatching {
+                startForeground(1, buildNotification())
+                stopForeground(true)
+            }
+        }
         eventReceiver = DeviceEventReceiver.register(this)
         code = Prefs.getPairCode(this) ?: ""
         if (code.isNotEmpty()) attachListeners()
@@ -604,10 +616,28 @@ class MonitorService : Service() {
         const val ACTION_SOS = "com.tarek.guardian.SOS"
         const val ACTION_STOP_RING = "com.tarek.guardian.STOP_RING"
 
+        /** Set when the service had to be started through startForegroundService. */
+        @Volatile
+        private var needsForegroundStart = false
+
         fun start(ctx: Context) {
             val i = Intent(ctx, MonitorService::class.java)
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) ctx.startForegroundService(i)
-            else ctx.startService(i)
+            try {
+                // Preferred: a plain service, which shows no notification at all.
+                ctx.startService(i)
+            } catch (e: Exception) {
+                // The system refused a background start. Fall back to the
+                // foreground variant, which is allowed, and let onCreate drop the
+                // notification again right away.
+                try {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                        needsForegroundStart = true
+                        ctx.startForegroundService(i)
+                    }
+                } catch (e2: Exception) {
+                    android.util.Log.e("MonitorService", "start failed: ${e2.message}")
+                }
+            }
         }
 
         fun sendSos(ctx: Context) {
