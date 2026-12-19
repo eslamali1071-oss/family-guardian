@@ -35,7 +35,7 @@ import java.security.MessageDigest
 import kotlin.concurrent.thread
 
 /**
- * Checks GitHub Releases (`tareknahas85-star/family-guardian` tag `latest`),
+ * Checks GitHub Releases (`eslamali1071-oss/family-guardian` tag `latest`),
  * downloads the signed `family-guardian.apk` with progress + SHA-256 verification,
  * and installs cleanly on parent (standard installer) or child (silent PackageInstaller
  * when Device Owner, notification fallback otherwise).
@@ -48,11 +48,11 @@ object UpdateManager {
     private const val QUIET_CHECK_INTERVAL_MS = 6 * 60 * 60 * 1000L
 
     private const val VERSION_JSON_URL =
-        "https://github.com/tareknahas85-star/family-guardian/releases/download/latest/version.json"
+        "https://github.com/eslamali1071-oss/family-guardian/releases/download/latest/version.json"
     private const val GITHUB_API_LATEST_URL =
-        "https://api.github.com/repos/tareknahas85-star/family-guardian/releases/tags/latest"
+        "https://api.github.com/repos/eslamali1071-oss/family-guardian/releases/tags/latest"
     private const val DEFAULT_APK_URL =
-        "https://github.com/tareknahas85-star/family-guardian/releases/download/latest/family-guardian.apk"
+        "https://github.com/eslamali1071-oss/family-guardian/releases/download/latest/family-guardian.apk"
 
     private val mainHandler by lazy { Handler(Looper.getMainLooper()) }
     @Volatile
