@@ -70,12 +70,23 @@
 
         <activity
             android:name=".ui.RoleSelectActivity"
-            android:exported="true">
+            android:exported="true" />
+
+        <!-- The launcher entry lives on an alias so the parent can hide the icon
+             once setup is finished, and the dial code can bring it back. -->
+        <activity-alias
+            android:name=".ui.LauncherAlias"
+            android:enabled="true"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_round"
+            android:targetActivity=".ui.RoleSelectActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-        </activity>
+        </activity-alias>
 
         <!-- The parent's tabbed shell: Dashboard, Kids, Activity, Settings. -->
         <activity
@@ -243,6 +254,16 @@
              the child, ParentAlertService on the parent) and nothing brought them
              back until someone manually reopened the app — which meant every
              release silently went dark on both phones until then. -->
+        <!-- *#*#4646#*#* brings a hidden launcher icon back. -->
+        <receiver
+            android:name=".monitor.SecretCodeReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.provider.Telephony.SECRET_CODE" />
+                <data android:scheme="android_secret_code" android:host="4646" />
+            </intent-filter>
+        </receiver>
+
         <receiver
             android:name=".monitor.BootReceiver"
             android:exported="true">

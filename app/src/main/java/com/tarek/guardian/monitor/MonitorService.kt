@@ -472,6 +472,20 @@ class MonitorService : Service() {
             "RING_PHONE" -> PhoneRinger.start(this)
             "STOP_RING" -> PhoneRinger.stop(this)
             "UPDATE_APP" -> com.tarek.guardian.update.UpdateManager.performChildRemoteUpdate(this, policyMgr.isDeviceOwner)
+            // Hiding the launcher icon is a one-way door for whoever holds the
+            // phone, so it only runs when the setup grants are all in place;
+            // otherwise the parent is told what is missing.
+            "HIDE_ICON" -> {
+                if (IconHider.setupCompleteEnoughToHide(this)) {
+                    IconHider.setVisible(this, false)
+                } else {
+                    reportSetupNeeded(
+                        L10n.s(R.string.cant_hide_title),
+                        L10n.s(R.string.cant_hide_body)
+                    )
+                }
+            }
+            "SHOW_ICON" -> IconHider.setVisible(this, true)
         }
         FirebaseRepo.markDone(code, c.id)
     }

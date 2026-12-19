@@ -714,4 +714,13 @@
     <string name="chats_sheet_title">محادثات واتساب</string>
     <string name="chats_sheet_note">نص كان ظاهر على الشاشة وقت ما المحادثة كانت مفتوحة. مش صور شاشة، ومفيش حاجة من محادثات ما اتفتحتش.</string>
     <string name="chats_empty">لسه مفيش حاجة. الرسايل هتظهر هنا بعد ما تسمح بقراءة واتساب على تليفون الابن وتتفتح محادثة هناك.</string>
+
+    <string name="hide_icon_btn">إخفاء أيقونة التطبيق من تليفون الابن</string>
+    <string name="show_icon_btn">إظهار الأيقونة تاني</string>
+    <string name="hide_icon_sent">اتبعت الأمر. الأيقونة هتختفي لو إعداد تليفون الابن كامل.</string>
+    <string name="show_icon_sent">اتبعت الأمر. الأيقونة هترجع على تليفون الابن.</string>
+    <string name="cant_hide_title">مش هينفع نخفي الأيقونة لسه</string>
+    <string name="cant_hide_body">لسه ناقص على تليفون الابن صلاحية من دول: إمكانية الوصول، أو الوصول لبيانات الاستخدام، أو الأدمن. كمّلها الأول وبعدين جرّب تخفي الأيقونة.</string>
+    <string name="icon_section">أيقونة التطبيق على تليفون الابن</string>
+    <string name="secret_code_hint">لو عايز ترجّع الأيقونة بعدين: من لوحة الاتصال على تليفون الابن اكتب *#*#4646#*#*</string>
 </resources>

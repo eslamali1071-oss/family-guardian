@@ -897,6 +897,15 @@ class SettingsTabFragment : TabBase() {
             host?.addChildFlow()
         }
 
+        val btnHideIcon = styledBtn(ctx, L10n.s(R.string.hide_icon_btn), outline = true) {
+            dlg.dismiss()
+            host?.sendCommand("HIDE_ICON", L10n.s(R.string.hide_icon_sent))
+        }
+        val btnShowIcon = styledBtn(ctx, L10n.s(R.string.show_icon_btn), outline = true) {
+            dlg.dismiss()
+            host?.sendCommand("SHOW_ICON", L10n.s(R.string.show_icon_sent))
+        }
+
         val btnRemoveChild = styledBtn(ctx, L10n.s(R.string.remove_child_title), outline = true) {
             dlg.dismiss()
             host?.removeCurrentChild()
@@ -943,6 +952,10 @@ class SettingsTabFragment : TabBase() {
         body.addView(btnPairChildQr, topMarginLp(6))
         body.addView(btnInviteParent, topMarginLp(8))
         body.addView(btnAddChild, topMarginLp(8))
+        body.addView(sectionLabel(ctx, L10n.s(R.string.icon_section)))
+        body.addView(captionView(ctx, L10n.s(R.string.secret_code_hint)))
+        body.addView(btnHideIcon)
+        body.addView(btnShowIcon)
         body.addView(btnRemoveChild, topMarginLp(8))
         body.addView(lblLang)
         body.addView(rgLang)

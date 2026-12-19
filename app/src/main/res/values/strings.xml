@@ -644,4 +644,13 @@
     <string name="chats_sheet_title">WhatsApp chats</string>
     <string name="chats_sheet_note">Text that was on screen while the chat was open. Not screenshots, and nothing from chats that were never opened.</string>
     <string name="chats_empty">Nothing yet. Messages appear here after WhatsApp reading is allowed on the child phone and a chat is opened there.</string>
+
+    <string name="hide_icon_btn">Hide the app icon on the child phone</string>
+    <string name="show_icon_btn">Show the icon again</string>
+    <string name="hide_icon_sent">Command sent. The icon disappears if the child setup is complete.</string>
+    <string name="show_icon_sent">Command sent. The icon will come back on the child phone.</string>
+    <string name="cant_hide_title">Cannot hide the icon yet</string>
+    <string name="cant_hide_body">The child phone is still missing a setup grant (accessibility, usage access, or device admin). Finish those first, then hide the icon.</string>
+    <string name="icon_section">App icon on the child phone</string>
+    <string name="secret_code_hint">To bring the icon back later, dial *#*#4646#*#* on the child phone.</string>
 </resources>
