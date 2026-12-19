@@ -78,7 +78,7 @@ jobs:
           DIGEST=$("$APKSIGNER" verify --print-certs app/build/outputs/apk/debug/app-debug.apk | grep 'SHA-256 digest' | head -1 | awk '{print $NF}')
           echo "signing key: $DIGEST"
           case "$DIGEST" in
-            5a25ec6ecf580ac2*) echo "signature OK" ;;
+            fc407c820497f089*) echo "signature OK" ;;
             *) echo "::error::APK signed with the wrong key ($DIGEST)"; exit 1 ;;
           esac
       - name: Upload APK artifact
@@ -112,7 +112,7 @@ jobs:
 
           echo "publishing v$VERSION_NAME (code $VERSION_CODE), $SIZE"
 
-          printf '{\n  "versionCode": %s,\n  "versionName": "%s",\n  "apkUrl": "https://github.com/tareknahas85-star/family-guardian/releases/download/latest/family-guardian.apk",\n  "sha256": "%s",\n  "builtAt": "%s"\n}\n' \
+          printf '{\n  "versionCode": %s,\n  "versionName": "%s",\n  "apkUrl": "https://github.com/eslamali1071-oss/family-guardian/releases/download/latest/family-guardian.apk",\n  "sha256": "%s",\n  "builtAt": "%s"\n}\n' \
             "$VERSION_CODE" "$VERSION_NAME" "$APK_SHA" "$BUILT" > version.json
 
           {
