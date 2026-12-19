@@ -213,6 +213,9 @@ class MainActivity : AppCompatActivity() {
 
     private fun createOwnedCode(initialSetup: Boolean) {
         b.tvHeaderSub.text = getString(R.string.code_creating)
+        // Visible feedback the moment the button is pressed: the header line is
+        // behind the settings sheet, so without this a slow create looks dead.
+        Toast.makeText(this, getString(R.string.code_creating), Toast.LENGTH_SHORT).show()
         FirebaseRepo.createCode { newCode, err ->
             if (isFinishing) return@createCode
             if (newCode == null) {
