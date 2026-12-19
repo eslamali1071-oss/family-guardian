@@ -81,6 +81,7 @@
     <string name="pair_err_denied">السيرفر رفض. يا إما الكود غلط، يا إما نافذة الربط اتقفلت. على تليفون الأهل دوس \"افتح نافذة الربط\" وجرّب تاني في خلال 15 دقيقة بنفس الكود اللي ظاهر هناك.</string>
     <string name="pair_err_timeout">مفيش رد من السيرفر. بص على النت في التليفون ده. لو النت شغال، فإعدادات Firebase (ملف google-services.json) غالباً بتشاور على قاعدة بيانات غلط.</string>
     <string name="pair_err_auth">تسجيل الدخول على Firebase فشل. لازم تفعّل الدخول المجهول (Anonymous) من Firebase Console (Authentication ← Sign-in method ← Anonymous).</string>
+    <string name="pair_err_other">حصلت مشكلة مش متوقعة. جرّب تاني، ولو المشكلة كملت ابعتلنا الرسالة دي:\n\n%1$s</string>
     <string name="pair_invalid_code">الكود غلط</string>
     <string name="pair_done">اتربط - الكود: %1$s</string>
     <string name="pair_current">مربوط حالياً بالكود: %1$s</string>

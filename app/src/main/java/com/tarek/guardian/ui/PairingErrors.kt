@@ -14,5 +14,5 @@ fun pairingErrorText(ctx: Context, err: String?): String = when {
     err == FirebaseRepo.ERR_DENIED -> ctx.getString(R.string.pair_err_denied)
     err == FirebaseRepo.ERR_TIMEOUT -> ctx.getString(R.string.pair_err_timeout)
     err.startsWith(FirebaseRepo.ERR_AUTH) -> ctx.getString(R.string.pair_err_auth) + "\n(" + err + ")"
-    else -> err
+    else -> ctx.getString(R.string.pair_err_other, err)
 }
