@@ -9,10 +9,16 @@ import com.tarek.guardian.data.FirebaseRepo
  * [FirebaseRepo.openPairing] into a sentence a parent can act on.
  * Anything unrecognised is shown raw so it can be reported as-is.
  */
-fun pairingErrorText(ctx: Context, err: String?): String = when {
-    err == null -> ""
-    err == FirebaseRepo.ERR_DENIED -> ctx.getString(R.string.pair_err_denied)
-    err == FirebaseRepo.ERR_TIMEOUT -> ctx.getString(R.string.pair_err_timeout)
-    err.startsWith(FirebaseRepo.ERR_AUTH) -> ctx.getString(R.string.pair_err_auth) + "\n(" + err + ")"
-    else -> ctx.getString(R.string.pair_err_other, err)
+fun pairingErrorText(ctx: Context, err: String?): String {
+    val body = when {
+        err == null -> ""
+        err == FirebaseRepo.ERR_DENIED -> ctx.getString(R.string.pair_err_denied)
+        err == FirebaseRepo.ERR_TIMEOUT -> ctx.getString(R.string.pair_err_timeout)
+        err.startsWith(FirebaseRepo.ERR_AUTH) -> ctx.getString(R.string.pair_err_auth) + "\n(" + err + ")"
+        else -> ctx.getString(R.string.pair_err_other, err)
+    }
+    if (body.isEmpty()) return body
+    // Stamp the version on every pairing error so a screenshot alone tells us
+    // which build produced it.
+    return body + "\n\nv" + com.tarek.guardian.BuildConfig.VERSION_NAME
 }

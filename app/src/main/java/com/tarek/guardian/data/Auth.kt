@@ -32,15 +32,38 @@ object Auth {
      * The callback always arrives on the main thread.
      */
     fun withUid(onFailed: ((String) -> Unit)? = null, onReady: (String) -> Unit) {
-        val auth = FirebaseAuth.getInstance()
+        val auth = try {
+            FirebaseAuth.getInstance()
+        } catch (e: Exception) {
+            // e.g. FirebaseApp was never initialised because the config is broken.
+            Log.e(TAG, "FirebaseAuth unavailable: ${e.message}", e)
+            onFailed?.invoke("auth unavailable: ${e.message}")
+            return
+        }
 
-        auth.currentUser?.uid?.let { onReady(it); return }
+        auth.currentUser?.uid?.let { uid ->
+            // A throw inside the caller's body used to escape this callback and
+            // kill the app, leaving the screen with no message at all. Report it
+            // as a normal failure instead, so it reaches an Arabic dialog.
+            try {
+                onReady(uid)
+            } catch (e: Exception) {
+                Log.e(TAG, "onReady threw: ${e.message}", e)
+                onFailed?.invoke("EXC: ${e.message}")
+            }
+            return
+        }
 
         auth.signInAnonymously()
             .addOnSuccessListener { result ->
                 val u = result.user?.uid
                 if (u != null) {
-                    onReady(u)
+                    try {
+                        onReady(u)
+                    } catch (e: Exception) {
+                        Log.e(TAG, "onReady threw: ${e.message}", e)
+                        onFailed?.invoke("EXC: ${e.message}")
+                    }
                 } else {
                     Log.e(TAG, "sign-in returned no user")
                     onFailed?.invoke("no user returned")

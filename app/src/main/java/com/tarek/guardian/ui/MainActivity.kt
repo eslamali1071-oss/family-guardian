@@ -3,6 +3,7 @@ package com.tarek.guardian.ui
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
+import android.util.Log
 import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
@@ -223,18 +224,32 @@ class MainActivity : AppCompatActivity() {
                     .show()
                 return@createCode
             }
-            Prefs.addPairCode(this, newCode)
-            if (::code.isInitialized) switchToChild(newCode) else startWithCode(newCode)
-            QrPairing.showQrDialog(
-                this,
-                newCode,
-                getString(R.string.qr_pair_title),
-                getString(R.string.pair_window_open, newCode),
-                prefix = "FG"
-            ) {
-                if (!isFinishing && !isDestroyed) {
-                    AgePresets.showPickerDialog(this, this, isOnboarding = true)
+            // The code exists on the server now, but anything below (prefs,
+            // listeners, the QR dialog) can still throw — and a throw here used
+            // to leave the parent with no code and no message at all.
+            try {
+                Prefs.addPairCode(this, newCode)
+                if (::code.isInitialized) switchToChild(newCode) else startWithCode(newCode)
+                QrPairing.showQrDialog(
+                    this,
+                    newCode,
+                    getString(R.string.qr_pair_title),
+                    getString(R.string.pair_window_open, newCode),
+                    prefix = "FG"
+                ) {
+                    if (!isFinishing && !isDestroyed) {
+                        AgePresets.showPickerDialog(this, this, isOnboarding = true)
+                    }
                 }
+            } catch (e: Exception) {
+                Log.e("MainActivity", "createOwnedCode after-create failed", e)
+                AlertDialog.Builder(this)
+                    .setTitle("✗")
+                    .setMessage(
+                        getString(R.string.code_create_failed, pairingErrorText(this, "EXC: ${e.message}"))
+                    )
+                    .setPositiveButton(android.R.string.ok, null)
+                    .show()
             }
         }
     }
