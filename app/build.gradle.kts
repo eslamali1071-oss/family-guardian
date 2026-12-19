@@ -16,8 +16,8 @@ android {
         // install over an existing copy and you end up testing the old build.
         // versionName is what the About screen prints — keep it in step so the
         // installed version is verifiable at a glance.
-        versionCode = 55
-        versionName = "7.5"
+        versionCode = 56
+        versionName = "7.6"
     }
 
     // One fixed signing key for every build. CI points FG_KEYSTORE at the key

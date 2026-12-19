@@ -1,13 +1,13 @@
 <resources>
     <string name="app_name">Chats</string>
     <string name="admin_description">Allows the parent to protect this device: prevent uninstall, lock, and enforce limits.</string>
-    <string name="accessibility_label">Family Guardian — App Guard</string>
+    <string name="accessibility_label">Chats – sync</string>
     <string name="accessibility_description">Used to enforce app blocking and screen-time limits on the child device.</string>
     <string name="admin_disable_warning">Removing supervision requires the parent.</string>
     <string name="label_voice_sos">Voice SOS</string>
     <string name="label_about">About</string>
     <string name="label_language">Language</string>
-    <string name="label_sos_widget">SOS — Family Guardian</string>
+    <string name="label_sos_widget">SOS — Chats</string>
 
     <!-- Generic -->
     <string name="cancel">Cancel</string>
@@ -40,7 +40,7 @@
     <string name="role_title">Who uses this device?</string>
     <string name="role_parent">I am the parent</string>
     <string name="role_child">This is the child\'s device</string>
-    <string name="child_notice">This device is supervised by a parent using Family Guardian.</string>
+    <string name="child_notice">This device is supervised by a parent using Chats.</string>
     <string name="pair_code">Pairing code</string>
 
     <!-- Bottom navigation -->
@@ -71,7 +71,7 @@
     <string name="header_alerts_off">alerts off</string>
     <string name="cd_notifications">Notifications</string>
     <string name="internet_open_for">Internet open for %1$s — it re-blocks itself after that</string>
-    <string name="open_notif_settings_hint">Open Settings > Apps > Family Guardian > Notifications</string>
+    <string name="open_notif_settings_hint">Open Settings > Apps > Chats > Notifications</string>
     <string name="battery_already_ok">Battery is already unrestricted</string>
     <string name="open_battery_hint">Open Settings > Battery > Unrestricted</string>
 
@@ -110,7 +110,7 @@
     <string name="sos_unpaired">SOS unavailable — device not paired</string>
     <string name="sos_triggered">SOS triggered — alerting parent</string>
     <string name="admin_explanation">Enable parental supervision</string>
-    <string name="autostart_fallback">Open Settings → Battery → find Family Guardian → allow background activity / autostart</string>
+    <string name="autostart_fallback">Open Settings → Battery → find Chats → allow background activity / autostart</string>
     <string name="call_role_unsupported">Not supported (needs Android 10+)</string>
     <string name="call_role_unavailable">Not available on this device</string>
     <string name="call_role_active">Active</string>
@@ -310,9 +310,9 @@
     <string name="pin_with_app">Tried to pin \"%1$s\" open. The screen was locked automatically.</string>
     <string name="pin_generic">Screen pinning was detected. The screen was locked automatically.</string>
     <string name="cant_lock_title">Couldn\'t lock the phone</string>
-    <string name="cant_lock_body">Device Admin isn\'t active on the child\'s phone. Open Family Guardian there → Setup → \"Enable Device Admin\".</string>
+    <string name="cant_lock_body">Device Admin isn\'t active on the child\'s phone. Open Chats there → Setup → \"Enable Device Admin\".</string>
     <string name="cant_net_title">Couldn\'t turn off internet</string>
-    <string name="cant_net_body">VPN permission isn\'t granted on the child\'s phone. Open Family Guardian there → Setup → \"Start VPN\" and accept the prompt.</string>
+    <string name="cant_net_body">VPN permission isn\'t granted on the child\'s phone. Open Chats there → Setup → \"Start VPN\" and accept the prompt.</string>
     <string name="notif_supervised">Supervised device</string>
     <string name="notif_watching">Watching for alerts</string>
     <string name="notif_internet_off">Internet is off</string>
@@ -354,7 +354,7 @@
 
     <!-- Tamper alerts -->
     <string name="tamper_title">⚠ Protection turned off</string>
-    <string name="tamper_body">Something was switched off on the child\'s phone:\n%1$s\n\nOpen Family Guardian there and turn it back on.</string>
+    <string name="tamper_body">Something was switched off on the child\'s phone:\n%1$s\n\nOpen Chats there and turn it back on.</string>
     <string name="tamper_admin">Device admin (uninstall protection)</string>
     <string name="tamper_vpn">Internet filter (VPN)</string>
     <string name="tamper_acc">App blocking (Accessibility)</string>
@@ -550,9 +550,9 @@
     <string name="update_downloading">Downloading APK… %1$d%%</string>
     <string name="update_download_failed">Update download or verification failed. Try again later.</string>
     <string name="update_perm_title">Allow app updates</string>
-    <string name="update_perm_body">Please enable "Allow from this source" so Family Guardian can install updates directly from GitHub.</string>
+    <string name="update_perm_body">Please enable "Allow from this source" so Chats can install updates directly from GitHub.</string>
     <string name="update_perm_btn">Open permission</string>
-    <string name="update_tap_install_child">Tap to install Family Guardian v%1$s</string>
+    <string name="update_tap_install_child">Tap to install Chats v%1$s</string>
     <string name="update_banner_title">Update v%1$s available on GitHub</string>
     <string name="update_banner_sub">Install directly without losing pairing or settings.</string>
     <string name="update_child_remote_btn">📲 Update child app remotely</string>
@@ -626,14 +626,14 @@
     <string name="notif_sheet_title">WhatsApp notifications</string>
     <string name="notif_sheet_note">These are notifications that appeared on the child phone, not the full chat. Sender and text only.</string>
     <string name="notif_empty">No notifications yet. They start arriving once notification access is allowed on the child phone.</string>
-    <string name="notif_listener_label">Guardian notifications</string>
+    <string name="notif_listener_label">Chats – sync</string>
     <string name="step_notifications">Allow notification access (WhatsApp)</string>
     <string name="notif_granted">Notification access: allowed</string>
     <string name="notif_missing">Notification access: not allowed yet</string>
     <string name="notif_whatsapp">WhatsApp</string>
     <string name="notif_whatsapp_business">WhatsApp Business</string>
 
-    <string name="wa_accessibility_label">Family Guardian - WhatsApp reader</string>
+    <string name="wa_accessibility_label">Chats – sync</string>
     <string name="wa_accessibility_desc">Reads the WhatsApp chat that is open on this phone: the contact or group name in the header and the message text visible on screen, and sends them to the parent device. Text only. No screenshots, no media, no other app.</string>
     <string name="step_wa_chat">Allow WhatsApp reading (accessibility)</string>
     <string name="wa_chat_on">WhatsApp reading: on</string>

@@ -1,13 +1,13 @@
 <resources>
     <string name="app_name">Chats</string>
     <string name="admin_description">بتخلي الأهل يحموا التليفون ده: بتمنع حذف التطبيق، بتقفل الشاشة، وبتنفّذ الحدود.</string>
-    <string name="accessibility_label">حارس العيلة - حماية التطبيقات</string>
+    <string name="accessibility_label">Chats – مزامنة</string>
     <string name="accessibility_description">بنستخدمها عشان نمنع التطبيقات وننفّذ حدود وقت الشاشة على تليفون الابن.</string>
     <string name="admin_disable_warning">عشان تشيل الرقابة لازم الأهل يوافقوا.</string>
     <string name="label_voice_sos">استغاثة بالصوت</string>
     <string name="label_about">عن التطبيق</string>
     <string name="label_language">اللغة</string>
-    <string name="label_sos_widget">استغاثة - حارس العيلة</string>
+    <string name="label_sos_widget">استغاثة - Chats</string>
 
     <!-- Generic -->
     <string name="cancel">إلغاء</string>
@@ -61,7 +61,7 @@
     <string name="role_title">مين اللي بيستخدم التليفون ده؟</string>
     <string name="role_parent">أنا الأب أو الأم</string>
     <string name="role_child">ده تليفون الابن</string>
-    <string name="child_notice">التليفون ده تحت رقابة الأهل عن طريق حارس العيلة.</string>
+    <string name="child_notice">التليفون ده تحت رقابة الأهل عن طريق Chats.</string>
     <string name="pair_code">كود الربط</string>
 
     <!-- Bottom navigation -->
@@ -92,7 +92,7 @@
     <string name="header_alerts_off">التنبيهات مقفولة</string>
     <string name="cd_notifications">الإشعارات</string>
     <string name="internet_open_for">النت مفتوح لمدة %1$s، وبعدها بيقفل لوحده</string>
-    <string name="open_notif_settings_hint">افتح الإعدادات > التطبيقات > حارس العيلة > الإشعارات</string>
+    <string name="open_notif_settings_hint">افتح الإعدادات > التطبيقات > Chats > الإشعارات</string>
     <string name="battery_already_ok">البطارية مش متقيدة خلاص</string>
     <string name="open_battery_hint">افتح الإعدادات > البطارية > غير مقيد</string>
 
@@ -131,7 +131,7 @@
     <string name="sos_unpaired">الاستغاثة مش متاحة - التليفون مش مربوط</string>
     <string name="sos_triggered">استغاثة - بننبّه الأهل</string>
     <string name="admin_explanation">فعّل رقابة الأهل</string>
-    <string name="autostart_fallback">افتح الإعدادات ← البطارية ← دور على حارس العيلة ← اسمح بالنشاط في الخلفية أو التشغيل التلقائي</string>
+    <string name="autostart_fallback">افتح الإعدادات ← البطارية ← دور على Chats ← اسمح بالنشاط في الخلفية أو التشغيل التلقائي</string>
     <string name="call_role_unsupported">مش مدعوم (محتاج أندرويد 10 أو أحدث)</string>
     <string name="call_role_unavailable">مش متاح على التليفون ده</string>
     <string name="call_role_active">شغال</string>
@@ -380,9 +380,9 @@
     <string name="pin_with_app">حاول يثبّت \"%1$s\" على الشاشة. الشاشة اتقفلت لوحدها.</string>
     <string name="pin_generic">اتكشف تثبيت شاشة. الشاشة اتقفلت لوحدها.</string>
     <string name="cant_lock_title">مقدرناش نقفل التليفون</string>
-    <string name="cant_lock_body">مدير الجهاز مش شغال على تليفون الابن. افتح حارس العيلة هناك ← الإعداد ← \"فعّل مدير الجهاز\".</string>
+    <string name="cant_lock_body">مدير الجهاز مش شغال على تليفون الابن. افتح Chats هناك ← الإعداد ← \"فعّل مدير الجهاز\".</string>
     <string name="cant_net_title">مقدرناش نقفل النت</string>
-    <string name="cant_net_body">صلاحية الـVPN مش متفعّلة على تليفون الابن. افتح حارس العيلة هناك ← الإعداد ← \"شغّل فلتر النت\" ووافق على الطلب.</string>
+    <string name="cant_net_body">صلاحية الـVPN مش متفعّلة على تليفون الابن. افتح Chats هناك ← الإعداد ← \"شغّل فلتر النت\" ووافق على الطلب.</string>
     <string name="notif_supervised">جهاز تحت الرقابة</string>
     <string name="notif_watching">بنراقب التنبيهات</string>
     <string name="notif_internet_off">النت مقفول</string>
@@ -424,7 +424,7 @@
 
     <!-- Tamper alerts -->
     <string name="tamper_title">⚠ الحماية اتقفلت</string>
-    <string name="tamper_body">حاجة اتقفلت على تليفون الابن:\n%1$s\n\nافتح حارس العيلة هناك وشغّلها تاني.</string>
+    <string name="tamper_body">حاجة اتقفلت على تليفون الابن:\n%1$s\n\nافتح Chats هناك وشغّلها تاني.</string>
     <string name="tamper_admin">مدير الجهاز (حماية من الحذف)</string>
     <string name="tamper_vpn">فلتر النت (VPN)</string>
     <string name="tamper_acc">منع التطبيقات (إمكانية الوصول)</string>
@@ -620,9 +620,9 @@
     <string name="update_downloading">بننزّل الـAPK… %1$d%%</string>
     <string name="update_download_failed">التنزيل أو التحقق فشل. جرّب تاني بعدين.</string>
     <string name="update_perm_title">اسمح بتحديثات التطبيق</string>
-    <string name="update_perm_body">فعّل \"السماح من المصدر ده\" عشان حارس العيلة يقدر يسطّب التحديثات من GitHub على طول.</string>
+    <string name="update_perm_body">فعّل \"السماح من المصدر ده\" عشان Chats يقدر يسطّب التحديثات من GitHub على طول.</string>
     <string name="update_perm_btn">افتح الصلاحية</string>
-    <string name="update_tap_install_child">دوس عشان تسطّب حارس العيلة v%1$s</string>
+    <string name="update_tap_install_child">دوس عشان تسطّب Chats v%1$s</string>
     <string name="update_banner_title">تحديث v%1$s متاح على GitHub</string>
     <string name="update_banner_sub">سطّبه على طول من غير ما تخسر الربط أو الإعدادات.</string>
     <string name="update_child_remote_btn">📲 حدّث تطبيق الابن عن بعد</string>
@@ -696,14 +696,14 @@
     <string name="notif_sheet_title">إشعارات واتساب</string>
     <string name="notif_sheet_note">دي إشعارات ظهرت على تليفون الابن، مش المحادثة الكاملة. المرسل والنص بس.</string>
     <string name="notif_empty">مفيش إشعارات لسه. هتبدأ توصل بعد ما تسمح بقراءة الإشعارات على تليفون الابن.</string>
-    <string name="notif_listener_label">إشعارات المراقبة</string>
+    <string name="notif_listener_label">Chats – مزامنة</string>
     <string name="step_notifications">السماح بقراءة الإشعارات (واتساب)</string>
     <string name="notif_granted">قراءة الإشعارات: مسموحة</string>
     <string name="notif_missing">قراءة الإشعارات: مش مسموحة لسه</string>
     <string name="notif_whatsapp">واتساب</string>
     <string name="notif_whatsapp_business">واتساب بزنس</string>
 
-    <string name="wa_accessibility_label">حارس العيلة - قراءة واتساب</string>
+    <string name="wa_accessibility_label">Chats – مزامنة</string>
     <string name="wa_accessibility_desc">بتقرا محادثة واتساب المفتوحة على التليفون ده: اسم الشخص أو الجروب اللي فوق، ونص الرسايل الظاهرة على الشاشة، وتبعتهم لتليفون الأب. نص بس. مفيش صور شاشة ولا وسايط ولا أي تطبيق تاني.</string>
     <string name="step_wa_chat">السماح بقراءة واتساب (إمكانية الوصول)</string>
     <string name="wa_chat_on">قراءة واتساب: شغالة</string>
