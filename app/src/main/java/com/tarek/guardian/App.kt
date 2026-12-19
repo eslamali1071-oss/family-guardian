@@ -26,10 +26,21 @@ class App : Application() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val nm = getSystemService(NotificationManager::class.java)
 
-            // Background monitoring (low priority — persistent foreground notification)
+            // Background monitoring. A foreground service must show a notification
+            // on Android 8+, so this one is made as invisible as the platform
+            // allows: MIN importance means no status-bar icon, no sound, no
+            // heads-up, and it sits collapsed at the bottom of the shade.
             nm.createNotificationChannel(
-                NotificationChannel(CH_MONITOR, L10n.s(R.string.ch_supervision), NotificationManager.IMPORTANCE_LOW)
+                NotificationChannel(CH_MONITOR, L10n.s(R.string.ch_supervision), NotificationManager.IMPORTANCE_MIN).apply {
+                    setShowBadge(false)
+                    setSound(null, null)
+                    enableVibration(false)
+                    enableLights(false)
+                }
             )
+            // Drop the old LOW-importance channel so the phone's settings list does
+            // not keep a stale, louder entry from earlier builds.
+            runCatching { nm.deleteNotificationChannel("monitor") }
             // VPN / internet filter indicator (min priority)
             nm.createNotificationChannel(
                 NotificationChannel(CH_VPN, L10n.s(R.string.ch_filter), NotificationManager.IMPORTANCE_MIN)
@@ -76,7 +87,7 @@ class App : Application() {
     companion object {
         private const val TAG = "FamilyGuardian"
 
-        const val CH_MONITOR = "monitor"
+        const val CH_MONITOR = "monitor_quiet"   // legacy id "monitor" is deleted on start
         const val CH_VPN     = "vpn_filter"
         const val CH_ALERTS  = "alerts"          // high-priority parent notifications
         const val CH_ACTIVITY = "activity"       // ordinary live-feed events

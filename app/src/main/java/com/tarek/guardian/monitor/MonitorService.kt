@@ -560,6 +560,11 @@ class MonitorService : Service() {
             .setContentText(L10n.s(R.string.notif_supervised))
             .setSmallIcon(R.drawable.ic_notification)
             .setOngoing(true)
+            .setSilent(true)
+            .setShowWhen(false)
+            .setOnlyAlertOnce(true)
+            .setPriority(NotificationCompat.PRIORITY_MIN)
+            .setVisibility(NotificationCompat.VISIBILITY_SECRET)
             .setContentIntent(pi)
             .build()
     }

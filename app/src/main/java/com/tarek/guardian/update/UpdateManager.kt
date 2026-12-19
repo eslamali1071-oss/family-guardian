@@ -305,8 +305,8 @@ object UpdateManager {
             }
             ctx.startActivity(intent)
         } catch (e: Exception) {
+            // Background path: log it, never put a toast on the child's screen.
             Log.e(TAG, "launchApkInstaller failed: ${e.message}")
-            Toast.makeText(ctx, L10n.s(R.string.update_download_failed), Toast.LENGTH_LONG).show()
         }
     }
 

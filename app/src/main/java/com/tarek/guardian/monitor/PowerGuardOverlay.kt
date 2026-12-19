@@ -147,7 +147,6 @@ object PowerGuardOverlay {
                     if (entered == expectedPin) {
                         dismissInternal(notifyCallback = false)
                         onPinVerified()
-                        Toast.makeText(service, L10n.s(R.string.power_guard_unlocked_toast), Toast.LENGTH_SHORT).show()
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
                             handler.postDelayed({
                                 runCatching {

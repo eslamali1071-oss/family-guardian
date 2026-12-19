@@ -272,7 +272,8 @@ class AppBlockService : AccessibilityService() {
                 policyMgr.lockNow()
             }
             if (changed) {
-                Toast.makeText(this, L10n.s(R.string.blocked_by_parent), Toast.LENGTH_SHORT).show()
+                // No toast: nothing may pop up on the child's screen while the app
+                // is only doing its job. The block itself is the feedback.
                 EventReporter.recordApp(
                     this, ActivityEvent.APP_BLOCKED, pkg, L10n.s(R.string.ev_tried_blocked)
                 )
