@@ -564,7 +564,10 @@ class MainActivity : AppCompatActivity() {
     }
 
     fun openPairingWindow() {
-        if (!::code.isInitialized) return
+        // No family code yet (the first create never finished): the button used to
+        // return silently, which looks exactly like a broken button. Offer the
+        // setup choice instead.
+        if (!::code.isInitialized) { chooseFamilySetup(); return }
         Toast.makeText(this, getString(R.string.pair_opening), Toast.LENGTH_SHORT).show()
         FirebaseRepo.openPairing(code) { ok, err ->
             if (isFinishing) return@openPairing
@@ -587,7 +590,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     fun inviteSecondParent() {
-        if (!::code.isInitialized) return
+        if (!::code.isInitialized) { chooseFamilySetup(); return }
         Toast.makeText(this, getString(R.string.pair_opening), Toast.LENGTH_SHORT).show()
         FirebaseRepo.openParentPairing(code) { ok, err ->
             if (isFinishing) return@openParentPairing
