@@ -621,7 +621,10 @@ class MonitorService : Service() {
         private var needsForegroundStart = false
 
         fun start(ctx: Context) {
-            val i = Intent(ctx, MonitorService::class.java)
+            startIntent(ctx, Intent(ctx, MonitorService::class.java))
+        }
+
+        private fun startIntent(ctx: Context, i: Intent) {
             try {
                 // Preferred: a plain service, which shows no notification at all.
                 ctx.startService(i)
@@ -641,9 +644,9 @@ class MonitorService : Service() {
         }
 
         fun sendSos(ctx: Context) {
-            val i = Intent(ctx, MonitorService::class.java).setAction(ACTION_SOS)
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) ctx.startForegroundService(i)
-            else ctx.startService(i)
+            // Same path as start(): a plain start keeps the notification away, and
+            // a foreground start on an already-running service would crash it.
+            startIntent(ctx, Intent(ctx, MonitorService::class.java).setAction(ACTION_SOS))
         }
     }
 }
