@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "294402896481",
+    "project_id": "family-guardian-eg",
+    "storage_bucket": "family-guardian-eg.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:294402896481:android:99f2feda353b6d466c7020",
+        "android_client_info": {
+          "package_name": "com.tarek.guardian"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDnUOuG-mzt6ClJJYMQ5F2eYOANh1VPaZU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
