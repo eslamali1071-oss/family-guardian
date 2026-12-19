@@ -181,13 +181,15 @@ class ChildSetupActivity : AppCompatActivity() {
     }
 
     /** True when this app's named accessibility service is switched on in system settings. */
-    private fun accessibilityServiceEnabled(simpleName: String): Boolean = try {
-        val enabled = Settings.Secure.getString(
-            contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES
-        ) ?: return false
-        enabled.split(':').any { it.contains(simpleName) }
-    } catch (e: Exception) {
-        false
+    private fun accessibilityServiceEnabled(simpleName: String): Boolean {
+        return try {
+            val enabled = Settings.Secure.getString(
+                contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES
+            )
+            enabled != null && enabled.split(':').any { it.contains(simpleName) }
+        } catch (e: Exception) {
+            false
+        }
     }
 
     /** True when the user has ticked this app in the system notification-access list. */
