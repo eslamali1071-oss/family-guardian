@@ -6,6 +6,19 @@ import com.tarek.guardian.L10n
 import java.util.Calendar
 
 /**
+ * One line of a WhatsApp conversation as it was visible on the child phone.
+ * Text only: no media, no screenshots, nothing from a chat that was not open.
+ */
+@IgnoreExtraProperties
+data class ChatLine(
+    var id: String = "",
+    var app: String = "",     // com.whatsapp / com.whatsapp.w4b
+    var chat: String = "",    // contact or group name shown in the header
+    var text: String = "",
+    var ts: Long = 0L
+)
+
+/**
  * One notification that appeared on the child phone, as forwarded by
  * [com.tarek.guardian.monitor.GuardianNotificationListener].
  *

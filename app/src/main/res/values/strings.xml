@@ -632,4 +632,16 @@
     <string name="notif_missing">Notification access: not allowed yet</string>
     <string name="notif_whatsapp">WhatsApp</string>
     <string name="notif_whatsapp_business">WhatsApp Business</string>
+
+    <string name="wa_accessibility_label">Family Guardian - WhatsApp reader</string>
+    <string name="wa_accessibility_desc">Reads the WhatsApp chat that is open on this phone: the contact or group name in the header and the message text visible on screen, and sends them to the parent device. Text only. No screenshots, no media, no other app.</string>
+    <string name="step_wa_chat">Allow WhatsApp reading (accessibility)</string>
+    <string name="wa_chat_on">WhatsApp reading: on</string>
+    <string name="wa_chat_off">WhatsApp reading: off</string>
+    <string name="wa_chat_why">This is how the parent sees who your child talks to on WhatsApp. It reads the open chat name and the text on screen only, and stores text in the family\'s own database.</string>
+    <string name="chats_card_title">WhatsApp chats</string>
+    <string name="chats_card_caption">Chat name and the messages that appeared on screen</string>
+    <string name="chats_sheet_title">WhatsApp chats</string>
+    <string name="chats_sheet_note">Text that was on screen while the chat was open. Not screenshots, and nothing from chats that were never opened.</string>
+    <string name="chats_empty">Nothing yet. Messages appear here after WhatsApp reading is allowed on the child phone and a chat is opened there.</string>
 </resources>

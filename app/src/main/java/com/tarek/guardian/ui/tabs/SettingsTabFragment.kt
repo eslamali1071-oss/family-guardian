@@ -113,6 +113,8 @@ class SettingsTabFragment : TabBase() {
         b.cardSetFamily.setOnClickListener { openFamilySheet() }
         b.cardSetAppearance.setOnClickListener { openAppearanceAndUpdatesSheet() }
         b.cardNotif.setOnClickListener { openNotificationsSheet() }
+        b.cardChats.setOnClickListener { openChatsSheet() }
+        b.tvSumChats.text = L10n.s(R.string.chats_card_caption)
         b.tvSumNotif.text = L10n.s(R.string.notif_card_caption)
         animateCardsIn((view as? ViewGroup)?.getChildAt(0) as? ViewGroup)
     }
@@ -1062,6 +1064,58 @@ class SettingsTabFragment : TabBase() {
      * notification text, newest first. Read-only, and labelled as notifications
      * so nobody mistakes it for the chat itself.
      */
+    /**
+     * WhatsApp conversations as they were visible on the child phone: grouped by
+     * chat, newest chat first. Text only, and labelled as on-screen text so it is
+     * never mistaken for a full archive of the conversation.
+     */
+    private fun openChatsSheet() {
+        val ctx = context ?: return
+        val code = GuardianState.snapshot.code
+        val (dlg, body) = makeSheet(ctx, L10n.s(R.string.chats_sheet_title))
+        body.addView(captionView(ctx, L10n.s(R.string.chats_sheet_note)))
+
+        val empty = captionView(ctx, L10n.s(R.string.chats_empty))
+        val list = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL }
+        body.addView(empty)
+        body.addView(list)
+
+        if (code.isBlank()) {
+            dlg.show()
+            return
+        }
+
+        val fmt = SimpleDateFormat("dd/MM HH:mm", Locale.getDefault())
+        val listener = FirebaseRepo.listenChats(code) { rows ->
+            list.post {
+                if (_b == null) return@post
+                list.removeAllViews()
+                empty.visibility = if (rows.isEmpty()) View.VISIBLE else View.GONE
+                rows.groupBy { it.chat }
+                    .entries
+                    .sortedByDescending { e -> e.value.maxOfOrNull { it.ts } ?: 0L }
+                    .forEach { (chat, lines) ->
+                        val ordered = lines.sortedBy { it.ts }
+                        list.addView(sectionLabel(ctx, chat))
+                        list.addView(captionView(ctx, fmt.format(Date(ordered.last().ts))))
+                        ordered.takeLast(6).forEach { line ->
+                            list.addView(TextView(ctx).apply {
+                                text = line.text
+                                textSize = 15f
+                                setTextColor(ctx.getColor(R.color.on_surface))
+                                setPadding(0, dp(ctx, 3), 0, dp(ctx, 3))
+                            })
+                        }
+                    }
+            }
+        }
+        dlg.setOnDismissListener {
+            activeSheetRefresh = null
+            FirebaseRepo.detachChats(code, listener)
+        }
+        dlg.show()
+    }
+
     private fun openNotificationsSheet() {
         val ctx = context ?: return
         val code = GuardianState.snapshot.code

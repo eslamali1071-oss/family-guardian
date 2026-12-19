@@ -54,6 +54,7 @@ class GuardianNotificationListener : NotificationListenerService() {
 
         // Only the child device forwards: the parent phone has a pair code too,
         // but its notifications are its own business.
+        if (Prefs.getRole(this) != Prefs.ROLE_CHILD) return
         val code = Prefs.getPairCode(this) ?: return
 
         if (sbn.isOngoing) return

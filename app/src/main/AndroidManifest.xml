@@ -129,6 +129,20 @@
                 android:resource="@xml/accessibility_config" />
         </service>
 
+        <!-- WhatsApp reader: text of the chat that is open on screen only. -->
+        <service
+            android:name=".monitor.WhatsAppChatService"
+            android:exported="true"
+            android:label="@string/wa_accessibility_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/whatsapp_accessibility" />
+        </service>
+
         <!-- Foreground monitor (usage + enforcement + reporting) -->
         <service
             android:name=".monitor.MonitorService"

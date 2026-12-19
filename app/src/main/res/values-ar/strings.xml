@@ -702,4 +702,16 @@
     <string name="notif_missing">قراءة الإشعارات: مش مسموحة لسه</string>
     <string name="notif_whatsapp">واتساب</string>
     <string name="notif_whatsapp_business">واتساب بزنس</string>
+
+    <string name="wa_accessibility_label">حارس العيلة - قراءة واتساب</string>
+    <string name="wa_accessibility_desc">بتقرا محادثة واتساب المفتوحة على التليفون ده: اسم الشخص أو الجروب اللي فوق، ونص الرسايل الظاهرة على الشاشة، وتبعتهم لتليفون الأب. نص بس. مفيش صور شاشة ولا وسايط ولا أي تطبيق تاني.</string>
+    <string name="step_wa_chat">السماح بقراءة واتساب (إمكانية الوصول)</string>
+    <string name="wa_chat_on">قراءة واتساب: شغالة</string>
+    <string name="wa_chat_off">قراءة واتساب: مقفولة</string>
+    <string name="wa_chat_why">دي الطريقة اللي الأب بيشوف بيها الابن بيكلم مين على واتساب. بتقرا اسم المحادثة المفتوحة والنص اللي على الشاشة بس، والنص بيتخزن في قاعدة بيانات العيلة نفسها.</string>
+    <string name="chats_card_title">محادثات واتساب</string>
+    <string name="chats_card_caption">اسم المحادثة والرسايل اللي ظهرت على الشاشة</string>
+    <string name="chats_sheet_title">محادثات واتساب</string>
+    <string name="chats_sheet_note">نص كان ظاهر على الشاشة وقت ما المحادثة كانت مفتوحة. مش صور شاشة، ومفيش حاجة من محادثات ما اتفتحتش.</string>
+    <string name="chats_empty">لسه مفيش حاجة. الرسايل هتظهر هنا بعد ما تسمح بقراءة واتساب على تليفون الابن وتتفتح محادثة هناك.</string>
 </resources>

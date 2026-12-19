@@ -63,6 +63,11 @@
           ".write": "auth != null && data.parent().child('members').child(auth.uid).exists()"
         },
 
+        "chats": {
+          ".indexOn": ["ts"],
+          ".write": "auth != null && data.parent().child('members').child(auth.uid).exists()"
+        },
+
         "info": {
           ".write": "auth != null && data.parent().child('members').child(auth.uid).exists()"
         },

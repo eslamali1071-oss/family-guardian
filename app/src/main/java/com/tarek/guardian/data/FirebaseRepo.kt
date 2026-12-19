@@ -492,6 +492,67 @@ object FirebaseRepo {
             .addOnFailureListener { e -> Log.e(TAG, "trimNotifications failed: ${e.message}") }
     }
 
+    // ---- WhatsApp chats (text only) --------------------------------------
+
+    /** One visible WhatsApp message line, written by the child phone. */
+    fun pushChat(code: String, appPkg: String, chat: String, text: String, ts: Long) {
+        if (code.isBlank() || chat.isBlank() || text.isBlank()) return
+        val row = mapOf(
+            "app" to appPkg,
+            "chat" to chat,
+            "text" to text,
+            "ts" to (if (ts == 0L) System.currentTimeMillis() else ts)
+        )
+        root(code).child("chats").push().setValue(row)
+            .addOnFailureListener { e -> Log.e(TAG, "pushChat failed: ${e.message}") }
+    }
+
+    /** Newest [limit] chat lines, oldest first. */
+    fun listenChats(
+        code: String,
+        limit: Int = 200,
+        onData: (List<ChatLine>) -> Unit
+    ): ValueEventListener {
+        val ref = root(code).child("chats").orderByChild("ts").limitToLast(limit)
+        val l = object : ValueEventListener {
+            override fun onDataChange(s: DataSnapshot) {
+                onData(s.children.mapNotNull { c ->
+                    try {
+                        c.getValue(ChatLine::class.java)?.also { if (it.id.isBlank()) it.id = c.key ?: "" }
+                    } catch (e: Exception) {
+                        Log.e(TAG, "chats/$code: failed to parse, skipping: ${e.message}")
+                        null
+                    }
+                })
+            }
+
+            override fun onCancelled(e: DatabaseError) {
+                Log.e(TAG, "chats/$code: ${e.message}")
+            }
+        }
+        ref.addValueEventListener(l)
+        return l
+    }
+
+    fun detachChats(code: String, l: ValueEventListener) =
+        root(code).child("chats").orderByChild("ts").limitToLast(200).removeEventListener(l)
+
+    /** Keeps only the newest [keep] chat lines. */
+    fun trimChats(code: String, keep: Int = 400) {
+        if (code.isBlank()) return
+        root(code).child("chats").orderByChild("ts").limitToLast(keep).get()
+            .addOnSuccessListener { newest ->
+                val keepIds = newest.children.mapNotNull { it.key }.toSet()
+                root(code).child("chats").get().addOnSuccessListener { all ->
+                    val doomed = all.children.mapNotNull { it.key }.filter { it !in keepIds }
+                    if (doomed.isNotEmpty()) {
+                        root(code).child("chats").updateChildren(doomed.associate { "$it" to null as Any? })
+                    }
+                }
+            }
+            .addOnFailureListener { e -> Log.e(TAG, "trimChats failed: ${e.message}") }
+    }
+
     // ---------- Reports (child -> parent) ----------
 
     /** Bijective key encoding for Android package names (RTDB forbids '.'). */

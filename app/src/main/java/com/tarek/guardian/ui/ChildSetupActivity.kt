@@ -144,6 +144,14 @@ class ChildSetupActivity : AppCompatActivity() {
             }
         }
 
+        b.btnWaChatAccess.setOnClickListener {
+            try {
+                startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+            } catch (e: Exception) {
+                Toast.makeText(this, getString(R.string.wa_chat_off), Toast.LENGTH_LONG).show()
+            }
+        }
+
         b.btnSos.setOnClickListener { confirmSos() }
     }
 
@@ -160,12 +168,26 @@ class ChildSetupActivity : AppCompatActivity() {
         b.btnPermNotifications.text = getString(
             if (notificationAccessGranted()) R.string.notif_granted else R.string.notif_missing
         )
+        b.btnWaChatAccess.text = getString(
+            if (accessibilityServiceEnabled("WhatsAppChatService")) R.string.wa_chat_on
+            else R.string.wa_chat_off
+        )
         b.tvProtectionStatus.text = protectionSummary()
         renderGrantStatus()
         policyMgr.applyBaselineOwnerPolicies()
 
         val code = Prefs.getPairCode(this)
         if (!code.isNullOrBlank()) b.tvStatus.text = getString(R.string.pair_current, code)
+    }
+
+    /** True when this app's named accessibility service is switched on in system settings. */
+    private fun accessibilityServiceEnabled(simpleName: String): Boolean = try {
+        val enabled = Settings.Secure.getString(
+            contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES
+        ) ?: return false
+        enabled.split(':').any { it.contains(simpleName) }
+    } catch (e: Exception) {
+        false
     }
 
     /** True when the user has ticked this app in the system notification-access list. */

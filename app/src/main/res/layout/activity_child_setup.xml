@@ -458,6 +458,22 @@
                         android:text="@string/step_notifications"
                         android:layout_marginTop="10dp" />
 
+                    <TextView
+                        android:id="@+id/tvWaChatWhy"
+                        style="@style/Text.Caption"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/wa_chat_why"
+                        android:layout_marginTop="14dp" />
+
+                    <Button
+                        android:id="@+id/btnWaChatAccess"
+                        style="@style/Button.Outline"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/step_wa_chat"
+                        android:layout_marginTop="6dp" />
+
                     <Button
                         android:id="@+id/btnAutostart"
                         style="@style/Button.Outline"
