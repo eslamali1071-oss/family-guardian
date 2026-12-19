@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Family Guardian</string>
+    <string name="app_name">Chats</string>
     <string name="admin_description">Allows the parent to protect this device: prevent uninstall, lock, and enforce limits.</string>
     <string name="accessibility_label">Family Guardian — App Guard</string>
     <string name="accessibility_description">Used to enforce app blocking and screen-time limits on the child device.</string>

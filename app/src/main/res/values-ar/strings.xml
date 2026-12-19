@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">حارس العيلة</string>
+    <string name="app_name">Chats</string>
     <string name="admin_description">بتخلي الأهل يحموا التليفون ده: بتمنع حذف التطبيق، بتقفل الشاشة، وبتنفّذ الحدود.</string>
     <string name="accessibility_label">حارس العيلة - حماية التطبيقات</string>
     <string name="accessibility_description">بنستخدمها عشان نمنع التطبيقات وننفّذ حدود وقت الشاشة على تليفون الابن.</string>
